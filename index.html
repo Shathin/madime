@@ -3,11 +3,100 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Wedding invite</title>
+    <meta name="theme-color" content="#7a1025">
+    <meta name="description" content="Celebrate a Mangalorean wedding on 31 January 2027 and join the reception on 1 February.">
+    <title>A Mangalorean Wedding | Madime</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="invitation.js" defer></script>
   </head>
   <body>
     <main>
-      <h1>Invite in-progress 🚧</h1>
+      <header class="entrance">
+        <div class="doorway">
+          <p>A Mangalorean Wedding</p>
+          <h1>Celebrate<br>with us</h1>
+          <img class="divider" src="assets/divider.svg" alt="">
+          <p>31 January 2027 · Mangalore</p>
+          <a class="begin" href="#story">Scroll to begin the story</a>
+        </div>
+      </header>
+
+      <section class="scene story" id="story" aria-labelledby="story-title">
+        <p class="chapter">01 / Two hearts, one destiny</p>
+        <div class="windows" aria-hidden="true">
+          <img src="assets/photo.webp" alt="" loading="lazy">
+          <img src="assets/photo.webp" alt="" loading="lazy">
+        </div>
+        <h2 id="story-title">Two souls. A lifetime of togetherness.</h2>
+        <img class="divider" src="assets/divider.svg" alt="">
+      </section>
+
+      <section class="scene" aria-labelledby="family-title">
+        <p class="chapter">02 / Two families, one celebration</p>
+        <div class="arch">
+          <h2 id="family-title">[Groom Name]<br><i>&amp;</i><br>[Bride Name]</h2>
+          <img class="portrait" src="assets/photo.webp" alt="The couple seated together" loading="lazy">
+          <img class="divider" src="assets/divider.svg" alt="">
+          <p>Son of [Groom’s Dad] &amp; [Groom’s Mum]</p>
+          <p>Daughter of [Bride’s Dad] &amp; [Bride’s Mum]</p>
+        </div>
+      </section>
+
+      <section class="scene" aria-labelledby="wedding-title">
+        <p class="chapter">03 / A sacred bond for life</p>
+        <div class="arch">
+          <h2 id="wedding-title">Vivaha</h2>
+          <p class="label">Wedding ceremony</p>
+          <div class="illustration mantap"><img src="assets/photo.webp" alt="" loading="lazy"></div>
+          <button id="blessing" type="button" hidden>Tie the Taali</button>
+          <p id="blessing-message" role="status"></p>
+          <img class="divider" src="assets/divider.svg" alt="">
+          <h3><time datetime="2027-01-31">Sunday, 31st January 2027</time></h3>
+          <p>Muhurtham: [Time TBD]</p>
+          <p>[Wedding Venue Name, Address]</p>
+          <p class="note">Wedding directions to follow</p>
+        </div>
+      </section>
+
+      <section class="scene" aria-labelledby="reception-title">
+        <p class="chapter">04 / Let’s celebrate together</p>
+        <div class="arch">
+          <h2 id="reception-title">Reception</h2>
+          <p>An evening of love, laughter &amp; new beginnings.</p>
+          <div class="illustration stage"><img src="assets/photo.webp" alt="" loading="lazy"></div>
+          <img class="divider" src="assets/divider.svg" alt="">
+          <h3><time datetime="2027-02-01">Monday, 1st February 2027</time></h3>
+          <p>Time: [Time TBD]</p>
+          <p>[Reception Venue Name, Address]</p>
+          <p class="note">Reception directions to follow</p>
+        </div>
+      </section>
+
+      <section class="scene" aria-labelledby="calendar-title">
+        <p class="chapter">05 / Keep the dates close to your heart</p>
+        <div class="arch">
+          <img class="portrait" src="assets/photo.webp" alt="" loading="lazy">
+          <h2 id="calendar-title">Save the date</h2>
+          <p>Two beautiful days. One new beginning.</p>
+          <img class="divider" src="assets/divider.svg" alt="">
+          <a class="action" href="assets/wedding.ics" download>Add Wedding to Calendar</a>
+          <a class="action" href="assets/reception.ics" download>Add Reception to Calendar</a>
+          <p class="label">31 January &amp; 1 February 2027</p>
+        </div>
+      </section>
+
+      <section class="scene" aria-labelledby="thanks-title">
+        <p class="chapter">06 / Until we celebrate</p>
+        <div class="arch">
+          <h2 id="thanks-title">Thank you,<br><i>with love</i></h2>
+          <img class="divider" src="assets/divider.svg" alt="">
+          <p>Counting down to forever</p>
+          <time id="countdown" datetime="2027-01-31T00:00:00+05:30">31 January 2027</time>
+          <img class="lamp" src="assets/lamp.svg" alt="" loading="lazy">
+          <p>[Groom Name] &amp; [Bride Name]</p>
+        </div>
+        <p>Mangalore roots. Forever in our hearts.</p>
+      </section>
     </main>
   </body>
 </html>

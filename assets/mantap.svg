@@ -1,0 +1,113 @@
+<?xml version="1.0" ?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 390 800" preserveAspectRatio="none" aria-hidden="true" style="display:block">
+  <defs>
+    <linearGradient id="goldGrad-:R5d6qtjlakktlp:" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ECD79A"/>
+      <stop offset="0.45" stop-color="rgb(201, 162, 75)"/>
+      <stop offset="1" stop-color="#8C692A"/>
+    </linearGradient>
+    <linearGradient id="flameGrad-:R5d6qtjlakktlp:" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#F28C28"/>
+      <stop offset="1" stop-color="#FFE2A9"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <rect x="18" y="140" width="14" height="580" fill="rgb(63, 107, 74)"/>
+    <rect x="358" y="140" width="14" height="580" fill="rgb(63, 107, 74)"/>
+    <path d="M24 140C90 95 135 80 194 82" stroke="rgb(63, 107, 74)" stroke-width="6" fill="none"/>
+    <path d="M30 140C90 95 135 80 194 82" stroke="rgb(63, 107, 74)" stroke-width="6" fill="none"/>
+    <path d="M36 140C90 95 135 80 194 82" stroke="rgb(63, 107, 74)" stroke-width="6" fill="none"/>
+    <path d="M366 140C300 95 255 80 196 82" stroke="rgb(63, 107, 74)" stroke-width="6" fill="none"/>
+    <path d="M360 140C300 95 255 80 196 82" stroke="rgb(63, 107, 74)" stroke-width="6" fill="none"/>
+    <path d="M354 140C300 95 255 80 196 82" stroke="rgb(63, 107, 74)" stroke-width="6" fill="none"/>
+  </g>
+  <path d="M54 126C106 98 154 84 195 84C236 84 284 98 336 126" fill="none" stroke="rgb(201, 162, 75)" stroke-width="5"/>
+  <g>
+    <path d="M70 126V176" stroke="rgb(247, 240, 225)" stroke-width="1.2"/>
+    <circle cx="70" cy="138" r="2.8" fill="rgb(247, 240, 225)"/>
+    <circle cx="70" cy="150" r="2.8" fill="rgb(247, 240, 225)"/>
+    <circle cx="70" cy="162" r="2.8" fill="rgb(247, 240, 225)"/>
+    <circle cx="70" cy="178" r="4.2" fill="#F28C28" stroke="rgb(122, 16, 37)" stroke-width="0.7"/>
+  </g>
+  <g>
+    <path d="M98 126V176" stroke="rgb(247, 240, 225)" stroke-width="1.2"/>
+    <circle cx="98" cy="138" r="2.8" fill="rgb(247, 240, 225)"/>
+    <circle cx="98" cy="150" r="2.8" fill="rgb(247, 240, 225)"/>
+    <circle cx="98" cy="162" r="2.8" fill="rgb(247, 240, 225)"/>
+    <circle cx="98" cy="178" r="4.2" fill="#F28C28" stroke="rgb(122, 16, 37)" stroke-width="0.7"/>
+  </g>
+  <g>
+    <path d="M126 126V176" stroke="rgb(247, 240, 225)" stroke-width="1.2"/>
+    <circle cx="126" cy="138" r="2.8" fill="rgb(247, 240, 225)"/>
+    <circle cx="126" cy="150" r="2.8" fill="rgb(247, 240, 225)"/>
+    <circle cx="126" cy="162" r="2.8" fill="rgb(247, 240, 225)"/>
+    <circle cx="126" cy="178" r="4.2" fill="#F28C28" stroke="rgb(122, 16, 37)" stroke-width="0.7"/>
+  </g>
+  <g>
+    <path d="M154 126V176" stroke="rgb(247, 240, 225)" stroke-width="1.2"/>
+    <circle cx="154" cy="138" r="2.8" fill="rgb(247, 240, 225)"/>
+    <circle cx="154" cy="150" r="2.8" fill="rgb(247, 240, 225)"/>
+    <circle cx="154" cy="162" r="2.8" fill="rgb(247, 240, 225)"/>
+    <circle cx="154" cy="178" r="4.2" fill="#F28C28" stroke="rgb(122, 16, 37)" stroke-width="0.7"/>
+  </g>
+  <g>
+    <path d="M182 126V176" stroke="rgb(247, 240, 225)" stroke-width="1.2"/>
+    <circle cx="182" cy="138" r="2.8" fill="rgb(247, 240, 225)"/>
+    <circle cx="182" cy="150" r="2.8" fill="rgb(247, 240, 225)"/>
+    <circle cx="182" cy="162" r="2.8" fill="rgb(247, 240, 225)"/>
+    <circle cx="182" cy="178" r="4.2" fill="#F28C28" stroke="rgb(122, 16, 37)" stroke-width="0.7"/>
+  </g>
+  <g>
+    <path d="M210 126V176" stroke="rgb(247, 240, 225)" stroke-width="1.2"/>
+    <circle cx="210" cy="138" r="2.8" fill="rgb(247, 240, 225)"/>
+    <circle cx="210" cy="150" r="2.8" fill="rgb(247, 240, 225)"/>
+    <circle cx="210" cy="162" r="2.8" fill="rgb(247, 240, 225)"/>
+    <circle cx="210" cy="178" r="4.2" fill="#F28C28" stroke="rgb(122, 16, 37)" stroke-width="0.7"/>
+  </g>
+  <g>
+    <path d="M238 126V176" stroke="rgb(247, 240, 225)" stroke-width="1.2"/>
+    <circle cx="238" cy="138" r="2.8" fill="rgb(247, 240, 225)"/>
+    <circle cx="238" cy="150" r="2.8" fill="rgb(247, 240, 225)"/>
+    <circle cx="238" cy="162" r="2.8" fill="rgb(247, 240, 225)"/>
+    <circle cx="238" cy="178" r="4.2" fill="#F28C28" stroke="rgb(122, 16, 37)" stroke-width="0.7"/>
+  </g>
+  <g>
+    <path d="M266 126V176" stroke="rgb(247, 240, 225)" stroke-width="1.2"/>
+    <circle cx="266" cy="138" r="2.8" fill="rgb(247, 240, 225)"/>
+    <circle cx="266" cy="150" r="2.8" fill="rgb(247, 240, 225)"/>
+    <circle cx="266" cy="162" r="2.8" fill="rgb(247, 240, 225)"/>
+    <circle cx="266" cy="178" r="4.2" fill="#F28C28" stroke="rgb(122, 16, 37)" stroke-width="0.7"/>
+  </g>
+  <g>
+    <path d="M294 126V176" stroke="rgb(247, 240, 225)" stroke-width="1.2"/>
+    <circle cx="294" cy="138" r="2.8" fill="rgb(247, 240, 225)"/>
+    <circle cx="294" cy="150" r="2.8" fill="rgb(247, 240, 225)"/>
+    <circle cx="294" cy="162" r="2.8" fill="rgb(247, 240, 225)"/>
+    <circle cx="294" cy="178" r="4.2" fill="#F28C28" stroke="rgb(122, 16, 37)" stroke-width="0.7"/>
+  </g>
+  <g>
+    <path d="M322 126V176" stroke="rgb(247, 240, 225)" stroke-width="1.2"/>
+    <circle cx="322" cy="138" r="2.8" fill="rgb(247, 240, 225)"/>
+    <circle cx="322" cy="150" r="2.8" fill="rgb(247, 240, 225)"/>
+    <circle cx="322" cy="162" r="2.8" fill="rgb(247, 240, 225)"/>
+    <circle cx="322" cy="178" r="4.2" fill="#F28C28" stroke="rgb(122, 16, 37)" stroke-width="0.7"/>
+  </g>
+  <g>
+    <rect x="64" y="470" width="30" height="140" fill="url(#goldGrad-:R5d6qtjlakktlp:)"/>
+    <ellipse cx="79" cy="470" rx="18" ry="8" fill="url(#goldGrad-:R5d6qtjlakktlp:)"/>
+    <ellipse cx="79" cy="610" rx="22" ry="12" fill="url(#goldGrad-:R5d6qtjlakktlp:)"/>
+    <path d="M79 446C73 458 73 474 79 486C85 474 85 458 79 446Z" fill="url(#flameGrad-:R5d6qtjlakktlp:)"/>
+  </g>
+  <g>
+    <rect x="326" y="470" width="30" height="140" fill="url(#goldGrad-:R5d6qtjlakktlp:)"/>
+    <ellipse cx="341" cy="470" rx="18" ry="8" fill="url(#goldGrad-:R5d6qtjlakktlp:)"/>
+    <ellipse cx="341" cy="610" rx="22" ry="12" fill="url(#goldGrad-:R5d6qtjlakktlp:)"/>
+    <path d="M341 446C335 458 335 474 341 486C347 474 347 458 341 446Z" fill="url(#flameGrad-:R5d6qtjlakktlp:)"/>
+  </g>
+  <g transform="translate(195 654)">
+    <ellipse cx="0" cy="58" rx="84" ry="20" fill="rgb(201, 162, 75)" fill-opacity="0.3"/>
+    <rect x="-68" y="-8" width="136" height="58" rx="8" fill="rgb(122, 16, 37)" stroke="rgb(201, 162, 75)" stroke-width="2.5"/>
+    <path d="M-58 8H58M-58 20H58M-58 32H58" stroke="rgb(201, 162, 75)" stroke-opacity="0.55" stroke-width="1"/>
+    <path d="M-12 -18C-6 -30 6 -30 12 -18C12 -6 6 2 0 10C-6 2 -12 -6 -12 -18Z" fill="url(#flameGrad-:R5d6qtjlakktlp:)"/>
+  </g>
+</svg>

@@ -1,0 +1,32 @@
+<?xml version="1.0" ?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 240 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="display:block">
+  <defs>
+    <linearGradient id="brassGrad-:R6mlanktlp:" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ECD79D"/>
+      <stop offset="0.45" stop-color="rgb(201, 162, 75)"/>
+      <stop offset="1" stop-color="#876427"/>
+    </linearGradient>
+    <linearGradient id="flameGrad-:R6mlanktlp:" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#F28C28"/>
+      <stop offset="1" stop-color="#FFE6B0"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(120 40)">
+    <ellipse cx="0" cy="420" rx="74" ry="18" fill="rgb(201, 162, 75)" fill-opacity="0.25"/>
+    <ellipse cx="0" cy="352" rx="48" ry="14" fill="url(#brassGrad-:R6mlanktlp:)"/>
+    <rect x="-12" y="110" width="24" height="242" fill="url(#brassGrad-:R6mlanktlp:)"/>
+    <path d="M-10 132H10" stroke="#8E6A2A" stroke-width="1"/>
+    <path d="M-10 156H10" stroke="#8E6A2A" stroke-width="1"/>
+    <path d="M-10 180H10" stroke="#8E6A2A" stroke-width="1"/>
+    <path d="M-10 204H10" stroke="#8E6A2A" stroke-width="1"/>
+    <path d="M-10 228H10" stroke="#8E6A2A" stroke-width="1"/>
+    <path d="M-10 252H10" stroke="#8E6A2A" stroke-width="1"/>
+    <path d="M-10 276H10" stroke="#8E6A2A" stroke-width="1"/>
+    <path d="M-10 300H10" stroke="#8E6A2A" stroke-width="1"/>
+    <path d="M-10 324H10" stroke="#8E6A2A" stroke-width="1"/>
+    <ellipse cx="0" cy="110" rx="72" ry="26" fill="url(#brassGrad-:R6mlanktlp:)"/>
+    <path d="M-72 110C-56 100 -42 98 -26 98C-12 98 -6 101 0 106C6 101 12 98 26 98C42 98 56 100 72 110C56 124 42 132 26 132C12 132 6 127 0 121C-6 127 -12 132 -26 132C-42 132 -56 124 -72 110Z" fill="url(#brassGrad-:R6mlanktlp:)"/>
+    <path d="M0 74C10 56 20 48 20 34C20 20 10 12 0 12C-10 12 -20 20 -20 34C-20 48 -10 56 0 74Z" fill="url(#flameGrad-:R6mlanktlp:)"/>
+    <circle cx="0" cy="34" r="6.2" fill="rgb(247, 240, 225)" fill-opacity="0.45"/>
+  </g>
+</svg>

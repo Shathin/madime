@@ -1,0 +1,110 @@
+:root {
+  --crimson: #7a1025;
+  --gold: #c9a24b;
+  --ivory: #f7f0e1;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  color: var(--crimson);
+  background: var(--crimson);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; text-align: center; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-weight: 500; line-height: .98; }
+h1 { font-size: clamp(3.2rem, 8vmin, 5.6rem); letter-spacing: -.055em; }
+h2 { font-size: clamp(2rem, 6vmin, 3.7rem); letter-spacing: -.04em; }
+h3 { font-size: 1.3rem; }
+p { line-height: 1.4; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #30634f; outline-offset: 3px; }
+
+.entrance, .scene {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  align-content: center;
+}
+
+.entrance {
+  background: linear-gradient(#590d20aa, #590d20aa), url("assets/door.webp") center / cover;
+}
+
+.doorway {
+  width: min(100%, max(71svh, 25rem));
+  min-height: inherit;
+  padding: max(32svh, 10rem) 16% 6svh;
+  padding-inline: min(14vw, 6rem);
+  background: url("assets/door.webp") center / 100% 100%;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1rem;
+  font-size: clamp(1rem, 2.5vmin, 1.45rem);
+}
+
+.divider { width: min(12rem, 80%); height: 1.8rem; }
+.begin, .label, .chapter, .note {
+  font: 500 .875rem/1.5 system-ui, sans-serif;
+  letter-spacing: .08em;
+}
+.begin, .label { text-transform: uppercase; }
+.begin { padding: .75rem; text-underline-offset: .3em; }
+
+.scene {
+  color: var(--ivory);
+  background: var(--crimson) url("assets/surround.svg") center / min(100%, 42rem) 100% no-repeat;
+  gap: 1rem;
+  padding: 3.5rem 1rem;
+}
+.chapter { max-width: 82%; }
+.arch {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: .65rem;
+  width: min(86%, 26rem);
+  min-height: 32rem;
+  padding: 4.8rem 1.8rem 2rem;
+  border-radius: 50% 50% 3px 3px / 25% 25% 3px 3px;
+  background: var(--ivory) url("assets/arch.svg") center / 100% 100%;
+  color: var(--crimson);
+}
+.arch i { font-weight: 400; }
+.portrait, .windows img, .illustration img {
+  object-fit: cover;
+  border: 2px solid var(--gold);
+  border-radius: 50% 50% 3px 3px / 40% 40% 3px 3px;
+}
+.portrait { width: min(100%, 13rem); aspect-ratio: 1.35; }
+.story {
+  background: var(--crimson) url("assets/story.webp") center / min(100%, 40rem) 100% no-repeat;
+  color: var(--crimson);
+  padding-top: 8rem;
+}
+.story h2 { width: min(68%, 21rem); font-style: italic; }
+.windows { width: min(70%, 22rem); display: flex; gap: .65rem; padding-block: 1.5rem; }
+.windows img { width: calc(50% - .325rem); aspect-ratio: .7; object-position: 35% center; }
+.windows img + img { transform: translateY(1.4rem); object-position: 70% center; }
+.illustration { width: min(100%, 16rem); height: 10rem; display: grid; place-items: center; background-size: 100% 100%; }
+.mantap { background-image: url("assets/mantap.svg"); }
+.stage { background-image: url("assets/stage.svg"); }
+.illustration img { width: 56%; height: 65%; }
+.action, button {
+  display: inline-block;
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  padding: .7rem 1rem;
+  font: inherit;
+  color: var(--ivory);
+  background: var(--crimson);
+  text-decoration: none;
+  cursor: pointer;
+}
+button[hidden] { display: none; }
+.action:hover, button:enabled:hover { background: #590c1b; }
+button:disabled { cursor: default; }
+#blessing-message:empty { margin-block: -.325rem; }
+.note { letter-spacing: normal; font-style: italic; }
+.lamp { width: 4rem; height: 6rem; }
+#countdown { font-variant-numeric: tabular-nums; }
