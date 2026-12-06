@@ -20,3 +20,4 @@ Edit the invitation details in `index.html`. The countdown reads the timestamp o
 - [ ] Replace “Tap the windows to meet us” with a subtle jiggle that cues guests to tap the windows. Respect reduced-motion preferences.
 - [ ] Bring the two windows closer together on phone screens.
 - [ ] Make “Yayyyyy” reversible. A second tap should restore the original “Get them married” state.
+- [ ] Background music
