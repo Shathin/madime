@@ -4,6 +4,9 @@ const blessingMessage = document.querySelector("#blessing-message");
 blessing.hidden = false;
 blessing.addEventListener("click", () => {
   blessing.disabled = true;
+  const illustration = document.querySelector("#ceremony-art");
+  illustration.src = "assets/ceremony.webp";
+  illustration.alt = "Shathin placing the wedding garland around Madhuri";
   blessingMessage.textContent = "Thank you for blessing the couple.";
 });
 
