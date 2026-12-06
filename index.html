@@ -12,37 +12,43 @@
   <body>
     <main>
       <header class="entrance">
-        <div class="doorway">
-          <p>A Mangalorean Wedding</p>
-          <div class="hero-arch">
-            <h1>Celebrate<br>with us</h1>
-            <img class="divider" src="assets/divider.svg" alt="">
+        <div class="sticky entrance-stage">
+          <div class="doorway">
+            <p>A Mangalorean Wedding</p>
+            <div class="hero-arch">
+              <div class="greeting">
+                <h1>Celebrate<br>with us</h1>
+                <img class="divider" src="assets/divider.svg" alt="">
+              </div>
+            </div>
+            <p>31 January 2027 · Mangalore</p>
+            <a class="begin" href="#story">Scroll to begin the story</a>
           </div>
-          <p>31 January 2027 · Mangalore</p>
-          <a class="begin" href="#story">Scroll to begin the story</a>
         </div>
       </header>
 
       <section class="scene story" id="story" aria-labelledby="story-title">
-        <div class="panel framed">
-          <h2 id="story-title">From here to forever</h2>
-          <p>Tap the windows to meet us.</p>
-          <div class="windows">
-            <details class="window">
-              <summary aria-label="Meet Shathin">Shathin</summary>
-              <span>Shathin R Rao</span>
-            </details>
-            <details class="window">
-              <summary aria-label="Meet Madhuri">Madhuri</summary>
-              <span>Madhuri Somayaji</span>
-            </details>
+        <div class="sticky window-stage">
+          <div class="theater">
+            <div class="window-caption">
+              <h2 id="story-title">From here to forever</h2>
+              <p>Tap the windows to meet us.</p>
+            </div>
+            <button class="window bride" aria-label="Meet Madhuri" aria-pressed="false">
+              <img src="assets/window.webp" alt="">
+              <img class="revealed" src="assets/window-madhuri.webp" alt="">
+            </button>
+            <button class="window groom" aria-label="Meet Shathin" aria-pressed="false">
+              <img src="assets/window.webp" alt="">
+              <img class="revealed" src="assets/window-shathin.webp" alt="">
+            </button>
+            <p class="story-line">Two souls. A lifetime of togetherness.</p>
           </div>
-          <img class="couple" src="assets/couple.webp" alt="Shathin and Madhuri standing together" loading="lazy">
-          <p>Two souls. A lifetime of togetherness.</p>
         </div>
+        <img class="passing-couple" src="assets/couple.webp" alt="Shathin and Madhuri standing together">
       </section>
 
-      <section class="scene" aria-labelledby="family-title">
+      <section class="scene family" aria-labelledby="family-title">
         <div class="panel">
           <h2 id="family-title">Come make our day beautiful with</h2>
           <h3>Shathin R Rao</h3>
@@ -53,13 +59,16 @@
         </div>
       </section>
 
-      <section class="scene" aria-labelledby="wedding-title">
+      <section class="scene wedding" aria-labelledby="wedding-title">
         <div class="panel">
           <h2 id="wedding-title">Madime</h2>
           <p class="label">The wedding ceremony</p>
-          <img id="ceremony-art" class="couple" src="assets/family.webp" alt="The couple at the sacred fire" loading="lazy">
+          <div class="ceremony-art">
+            <img src="assets/ceremony.webp" alt="Shathin garlanding Madhuri" loading="lazy">
+            <img class="tied-art" src="assets/tied.webp" alt="Madhuri garlanding Shathin" loading="lazy" aria-hidden="true">
+            <p id="blessing-message" role="status"></p>
+          </div>
           <button id="blessing" type="button" hidden>Get them married</button>
-          <p id="blessing-message" role="status"></p>
           <img class="divider" src="assets/divider.svg" alt="">
           <h3><time datetime="2027-01-31">Sunday, 31st January 2027</time></h3>
           <p>Muhurtham: [Time TBD]</p>
@@ -69,7 +78,7 @@
         </div>
       </section>
 
-      <section class="scene" aria-labelledby="reception-title">
+      <section class="scene reception" aria-labelledby="reception-title">
         <div class="panel framed">
           <h2 id="reception-title">Post Madime</h2>
           <p class="label">The reception ceremony</p>
@@ -83,7 +92,7 @@
         </div>
       </section>
 
-      <section class="scene" aria-labelledby="thanks-title">
+      <section class="scene closing" aria-labelledby="thanks-title">
         <div class="panel">
           <h2 id="thanks-title">Thank you,<br><i>with love</i></h2>
           <img class="divider" src="assets/divider.svg" alt="">

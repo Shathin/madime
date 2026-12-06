@@ -26,83 +26,126 @@ h3 { font-size: 1.5rem; }
 p { font-size: 1.2rem; line-height: 1.3; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid #3c7149; outline-offset: 4px; }
-.entrance, .scene {
-  min-height: 100vh;
-  min-height: 100svh;
-  display: grid;
-  place-items: center;
-  padding: 2rem 1rem;
+main { overflow-x: clip; }
+.entrance, .scene { position: relative; }
+.entrance, .family, .wedding, .reception, .closing {
+  background: url("assets/temple.webp") center / cover;
 }
-.entrance { background: url("assets/temple.webp") center top / 100% auto no-repeat; }
-.doorway, .panel, .hero-arch {
+.entrance { height: 185svh; background-position: center top; }
+.sticky { position: sticky; top: 0; height: 100svh; }
+.entrance-stage, .window-stage { display: grid; place-items: center; }
+.doorway, .panel, .greeting { display: grid; justify-items: center; align-content: center; }
+.doorway { width: min(calc(100% - 4.5rem), 26.75rem); gap: 1.15rem; }
+.doorway p, .begin, .window-caption, .label {
+  font-size: .875rem;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+}
+.hero-arch, .panel {
+  background-color: var(--ivory);
+  border: 3px solid var(--gold);
+  border-radius: 14rem 14rem .35rem .35rem;
+}
+.hero-arch { display: grid; align-items: center; width: 100%; height: min(27.5rem, 76svh); }
+.greeting { gap: .6rem; opacity: var(--title-opacity, 1); }
+.greeting h1 { font-size: clamp(3.3rem, 6.6vw, 5rem); }
+.divider { width: 10.6rem; max-width: 75%; height: 1.65rem; }
+.begin { text-decoration: none; }
+.begin::after { content: "⌄"; display: block; animation: beckon 1.6s ease-in-out infinite alternate; }
+@keyframes beckon { to { transform: translateY(.3rem); opacity: .55; } }
+
+.story { height: 180svh; }
+.theater, .reception .panel {
+  color: var(--ivory);
+  background: url("assets/frame.webp") top center / 100% 55% no-repeat,
+              url("assets/archway.webp") bottom center / 100% 58% no-repeat;
+}
+.theater { position: relative; width: min(100%, 39.75rem); height: 100%; }
+.window-caption, .story-line { position: absolute; z-index: 2; left: 0; width: 100%; pointer-events: none; }
+.window-caption { top: 10%; }
+.window-caption h2 { font-size: 1rem; }
+.window-caption p { font-size: .85rem; text-transform: none; }
+.story-line { bottom: 2%; font-style: italic; }
+.window {
+  position: absolute;
+  width: min(48vw, 15.5rem);
+  height: min(46svh, 17.6rem);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  opacity: var(--window-opacity, .8);
+}
+.window.bride {
+  right: 5%;
+  top: 15%;
+  transform: translate(calc(-1 * var(--spread, 26%)), var(--lift, 0px)) rotate(var(--tilt, -4deg));
+}
+.window.groom {
+  left: 5%;
+  bottom: 2%;
+  transform: translate(var(--spread, 26%), calc(-1 * var(--lift, 0px))) rotate(calc(-1 * var(--tilt, -4deg)));
+}
+.window img, .ceremony-art img { width: 100%; height: 100%; object-fit: contain; }
+.window .revealed, .tied-art { position: absolute; inset: 0; opacity: 0; transition: opacity .28s ease; }
+.window[aria-pressed="true"] .revealed, .blessed .tied-art { opacity: 1; }
+.passing-couple {
+  position: absolute;
+  bottom: 18%;
+  left: 50%;
+  width: min(85%, 23.7rem);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.family, .wedding, .reception, .closing {
   display: grid;
   justify-items: center;
-  align-content: center;
-  gap: .85rem;
+  align-items: center;
+  padding: 3rem 1rem;
 }
-.doorway { width: min(92%, 26.75rem); }
-.doorway p, .begin, .label {
-  font-size: .95rem;
-  font-weight: bold;
-  text-transform: uppercase;
-  letter-spacing: .13em;
+.family { min-height: 165svh; }
+.panel { width: min(93%, 26.75rem); padding: 4.5rem 1.5rem 2.4rem; gap: .8rem; }
+.panel h2 { font-size: clamp(1.65rem, 4vw, 2.6rem); }
+.family .panel { align-self: stretch; align-content: space-around; background: transparent; border: 0; }
+.family .panel h2, .family .panel h3 { font-size: 1.5rem; }
+.family .couple { opacity: var(--family-opacity, 1); }
+.couple { width: 100%; height: auto; max-height: 32rem; object-fit: contain; }
+.wedding { min-height: 190svh; }
+.ceremony-art {
+  position: relative;
+  width: 94%;
+  aspect-ratio: 2 / 3;
+  transform: translateX(var(--sway, -8px)) rotate(var(--lean, -3deg));
 }
-.doorway p, .begin { background: var(--ivory); padding: .3rem .7rem; border-radius: 3px; }
-.hero-arch {
-  width: 100%;
-  min-height: clamp(17rem, 58svh, 27.5rem);
-  border: 3px solid var(--gold);
-  border-radius: 14rem 14rem .3rem .3rem;
-  background: var(--ivory);
+#blessing-message:not(:empty) {
+  position: absolute; inset: auto 0 0;
+  background: var(--crimson); color: var(--ivory);
+  padding: .4rem; text-transform: uppercase; letter-spacing: .12em; font-size: .875rem;
+  animation: blessing-in .32s ease-out;
 }
-.divider { width: min(12rem, 80%); height: 1.8rem; }
-.begin { text-underline-offset: .25em; }
-.panel {
-  width: min(80%, 30rem);
-  gap: .7rem;
-  padding: 2.5rem clamp(1rem, 3vw, 2rem);
-  background: var(--ivory);
-  border: 1px solid var(--gold);
-  border-radius: 48% 48% .3rem .3rem / 4rem 4rem .3rem .3rem;
+@keyframes blessing-in { from { transform: translateY(.6rem); opacity: 0; } }
+#blessing, .action {
+  color: var(--crimson); background: var(--gold); border: 1px solid var(--gold); border-radius: 3px;
+  padding: .6rem 1.25rem; font: inherit; text-decoration: none; cursor: pointer;
 }
-.framed {
-  width: min(95%, 35rem);
-  padding: 5rem clamp(2rem, 7vw, 4rem) 4rem;
-  color: var(--ivory);
-  background: url("assets/frame.webp") center top / 100% auto no-repeat,
-              url("assets/archway.webp") center / 100% 100%;
-  border-radius: 0;
-}
-.framed h2, .framed .label { color: #f5c66f; }
-.windows { display: flex; gap: .8rem; justify-content: center; width: 100%; }
-.window { flex: 1; max-width: 9rem; }
-.window summary {
-  display: grid;
-  align-content: end;
-  padding-bottom: .25rem;
-  aspect-ratio: 3 / 4;
-  background: url("assets/window.webp") center / contain no-repeat;
-  color: var(--ivory);
-  font-weight: bold;
-  text-shadow: 0 1px 3px black;
-  cursor: pointer;
-}
-.window summary::-webkit-details-marker { display: none; }
-.window[open] span { display: block; padding: .4rem; }
-.couple { width: min(100%, 17rem); height: clamp(11rem, 32svh, 20rem); object-fit: contain; }
-.action, button {
-  border: 1px solid var(--gold);
-  border-radius: 3px;
-  padding: .65rem 1rem;
-  font: 600 1.125rem "Cormorant Garamond", Georgia, serif;
-  color: var(--ivory);
-  background: var(--crimson);
-  cursor: pointer;
-  text-decoration: none;
-}
-.action:hover, button:enabled:hover { background: #590c1b; }
-button:disabled { cursor: default; }
-#blessing-message:empty { display: none; }
+#blessing { text-transform: uppercase; }
+#blessing:disabled { background: var(--crimson); color: var(--gold); cursor: default; }
+.reception { min-height: 180svh; }
+.reception .panel { width: min(100%, 41.5rem); border: 0; border-radius: 0; padding-top: 7rem; }
+.reception h2, .reception .label { color: #f5c66f; text-transform: uppercase; }
+.reception .couple { width: min(100%, 20rem); }
+.closing { min-height: 140svh; }
+.closing .panel { background: var(--ivory) url("assets/arch.svg") center / 100% 100%; gap: 1.25rem; }
+#thanks-title { font-size: 4rem; }
+.lamp { width: 3.25rem; height: 5.6rem; }
+#countdown { font-variant-numeric: tabular-nums; }
 .note { font-style: italic; }
-.lamp { width: 4rem; height: 6rem; }
-#countdown { font: 1.2rem Georgia, serif; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) {
+  .entrance, .story { height: auto; }
+  .sticky { position: relative; }
+  .window, .ceremony-art { transform: none; opacity: 1; }
+  .greeting, .family .couple { opacity: 1; }
+  .passing-couple { width: min(44%, 14rem); bottom: 12%; }
+  .begin::after, #blessing-message { animation: none; }
+  .window .revealed, .tied-art { transition: none; }
+}
