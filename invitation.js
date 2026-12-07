@@ -1,11 +1,20 @@
 const entrance = document.querySelector(".entrance");
 const coverTitle = entrance.querySelector(".cover-title");
 const weds = coverTitle.querySelector(".weds");
-const scrollLabel = entrance.querySelector(".scroll-cue span");
+const scrollCue = entrance.querySelector(".scroll-cue");
+const scrollLabel = scrollCue.querySelector("span");
 const coverMotion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+const coverScrollRate = 1.5;
 // Pixels below the original Scroll label. Use a negative value to stop higher.
 const coverStopOffset = 0;
 let coverFrame;
+
+function coverTravel(coverTop) {
+  const cueText = scrollLabel.getBoundingClientRect();
+  const cueTextCenter = cueText.top + cueText.height / 2 - coverTop;
+  const wedsCenter = coverTitle.offsetTop + weds.offsetTop + weds.offsetHeight / 2;
+  return Math.max(0, cueTextCenter + coverStopOffset - wedsCenter);
+}
 
 function updateCover() {
   coverFrame = undefined;
@@ -13,11 +22,8 @@ function updateCover() {
 
   const coverTop = entrance.getBoundingClientRect().top;
   const scrolled = Math.max(0, -coverTop);
-  const cueText = scrollLabel.getBoundingClientRect();
-  const cueTextCenter = cueText.top + cueText.height / 2 - coverTop;
-  const wedsCenter = coverTitle.offsetTop + weds.offsetTop + weds.offsetHeight / 2;
-  const distance = Math.max(0, cueTextCenter + coverStopOffset - wedsCenter);
-  const shift = Math.min(distance, scrolled * 1.25);
+  const distance = coverTravel(coverTop);
+  const shift = Math.min(distance, scrolled * coverScrollRate);
   const progress = distance ? shift / distance : 0;
   const opacity = Math.max(0, 1 - progress / .6);
 
@@ -34,6 +40,19 @@ window.addEventListener("scroll", scheduleCoverUpdate, { passive: true });
 window.addEventListener("resize", scheduleCoverUpdate);
 window.addEventListener("pageshow", scheduleCoverUpdate);
 coverMotion.addEventListener("change", scheduleCoverUpdate);
+scrollCue.addEventListener("click", (event) => {
+  if (!coverMotion.matches || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+  const coverTop = entrance.getBoundingClientRect().top;
+  const distance = coverTravel(coverTop);
+  if (distance === 0) return;
+
+  event.preventDefault();
+  window.scrollTo({
+    top: window.scrollY + coverTop + distance / coverScrollRate,
+    behavior: "smooth"
+  });
+});
 document.fonts.ready.then(scheduleCoverUpdate);
 scheduleCoverUpdate();
 

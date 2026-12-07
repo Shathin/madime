@@ -108,6 +108,7 @@ a { color: inherit; text-underline-offset: .18em; }
 .story { background: var(--wine); color: var(--ivory); }
 .celebrations { background: #f3e4cb; }
 .closing {
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 1fr auto;
   background: #fffaf2;
   padding-block: clamp(2.75rem, 8svh, 4rem) 0;
@@ -134,10 +135,8 @@ a { color: inherit; text-underline-offset: .18em; }
 }
 .closing-portrait {
   display: block;
-  width: auto;
+  width: min(100%, 18rem, 35svh);
   height: auto;
-  max-width: 100%;
-  max-height: clamp(15rem, 46svh, 25rem);
 }
 .family-member { margin-top: .7rem; }
 .family-member p, .events p { margin-top: .35rem; }
