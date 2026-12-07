@@ -1,86 +1,42 @@
 const entrance = document.querySelector(".entrance");
-const story = document.querySelector(".story");
-const portraits = document.querySelector(".portraits");
-const family = document.querySelector(".family");
-const wedding = document.querySelector(".wedding");
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const coverTitle = entrance.querySelector(".cover-title");
+const weds = coverTitle.querySelector(".weds");
+const scrollLabel = entrance.querySelector(".scroll-cue span");
+const coverMotion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+// Pixels below the original Scroll label. Use a negative value to stop higher.
+const coverStopOffset = 0;
+let coverFrame;
 
-function clamp(value) {
-  return Math.min(1, Math.max(0, value));
+function updateCover() {
+  coverFrame = undefined;
+  if (!coverMotion.matches) return;
+
+  const coverTop = entrance.getBoundingClientRect().top;
+  const scrolled = Math.max(0, -coverTop);
+  const cueText = scrollLabel.getBoundingClientRect();
+  const cueTextCenter = cueText.top + cueText.height / 2 - coverTop;
+  const wedsCenter = coverTitle.offsetTop + weds.offsetTop + weds.offsetHeight / 2;
+  const distance = Math.max(0, cueTextCenter + coverStopOffset - wedsCenter);
+  const shift = Math.min(distance, scrolled * 1.25);
+  const progress = distance ? shift / distance : 0;
+  const opacity = Math.max(0, 1 - progress / .6);
+
+  entrance.style.setProperty("--cover-shift", `${shift}px`);
+  entrance.style.setProperty("--cover-progress", progress);
+  entrance.style.setProperty("--scroll-cue-opacity", opacity);
+  entrance.style.setProperty("--scroll-cue-visibility", opacity === 0 ? "hidden" : "visible");
 }
 
-// Progress runs from the moment the scene reaches the top until its last screenful.
-function progress(rect, viewport) {
-  return clamp(-rect.top / Math.max(1, rect.height - viewport));
+function scheduleCoverUpdate() {
+  if (coverFrame === undefined) coverFrame = requestAnimationFrame(updateCover);
 }
 
-function renderMotion() {
-  if (reducedMotion.matches) return;
-  const viewport = entrance.querySelector(".sticky").offsetHeight;
-  const door = progress(entrance.getBoundingClientRect(), viewport);
-  if (story.dataset.handsPose) {
-    const storyProgress = progress(story.getBoundingClientRect(), viewport);
-    const pose = storyProgress < .4 ? "near" : "clasp";
-    if (story.dataset.handsPose !== pose) story.dataset.handsPose = pose;
-  }
-  const familyProgress = progress(family.getBoundingClientRect(), viewport);
-  const ceremony = progress(wedding.getBoundingClientRect(), viewport);
-  const windows = progress(portraits.getBoundingClientRect(), viewport);
-  const approach = clamp(windows / .8);
-  const merge = clamp((windows - .6) / .4);
-
-  entrance.style.setProperty("--title-opacity", 1 - clamp(door / .8));
-  portraits.style.setProperty("--spread", `${26 * (1 - approach)}%`);
-  portraits.style.setProperty("--lift", `${65 * merge}px`);
-  portraits.style.setProperty("--tilt", `${-4 + 4 * approach + merge}deg`);
-  portraits.style.setProperty("--window-opacity", (.8 + .2 * clamp(windows / .3)) * (1 - clamp((windows - .82) / .18)));
-  family.style.setProperty("--family-opacity", 1 - clamp((familyProgress - .65) / .35));
-  wedding.style.setProperty("--sway", (-8 + 10 * ceremony) + "px");
-  wedding.style.setProperty("--lean", (-3 + 3 * ceremony) + "deg");
-}
-
-let scheduled = false;
-function scheduleMotion() {
-  if (scheduled) return;
-  scheduled = true;
-  requestAnimationFrame(() => {
-    scheduled = false;
-    renderMotion();
-  });
-}
-
-window.addEventListener("scroll", scheduleMotion, { passive: true });
-window.addEventListener("resize", scheduleMotion);
-reducedMotion.addEventListener("change", scheduleMotion);
-renderMotion();
-
-Promise.all([
-  story.querySelector(".story-hands-near").decode(),
-  story.querySelector(".story-hands-clasp").decode(),
-]).then(() => {
-  story.dataset.handsPose = "clasp";
-  renderMotion();
-}, () => {
-  // Use the final illustration by itself if the two poses cannot be loaded.
-});
-
-for (const portrait of portraits.querySelectorAll(".window")) {
-  portrait.addEventListener("click", () => {
-    portrait.setAttribute("aria-pressed", String(portrait.getAttribute("aria-pressed") !== "true"));
-  });
-}
-
-const blessing = document.querySelector("#blessing");
-blessing.hidden = false;
-blessing.addEventListener("click", () => {
-  wedding.classList.add("blessed");
-  wedding.querySelector(".ceremony-art img").setAttribute("aria-hidden", "true");
-  wedding.querySelector(".tied-art").removeAttribute("aria-hidden");
-  document.querySelector("#blessing-message").textContent = "Let’s get them married";
-  blessing.textContent = "Yayyyyy";
-  blessing.setAttribute("aria-label", "Blessed, forever together");
-  blessing.disabled = true;
-});
+window.addEventListener("scroll", scheduleCoverUpdate, { passive: true });
+window.addEventListener("resize", scheduleCoverUpdate);
+window.addEventListener("pageshow", scheduleCoverUpdate);
+coverMotion.addEventListener("change", scheduleCoverUpdate);
+document.fonts.ready.then(scheduleCoverUpdate);
+scheduleCoverUpdate();
 
 const countdown = document.querySelector("#countdown");
 const weddingDay = Date.parse(countdown.dateTime);
@@ -101,3 +57,17 @@ function updateCountdown() {
 }
 
 updateCountdown();
+
+if ("IntersectionObserver" in window) {
+  const sectionObserver = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("is-entering");
+      observer.unobserve(entry.target);
+    }
+  }, { rootMargin: "0px 0px -12% 0px" });
+
+  for (const content of document.querySelectorAll(".section-content")) {
+    sectionObserver.observe(content);
+  }
+}

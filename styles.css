@@ -9,178 +9,157 @@
   font-display: swap;
 }
 :root {
-  --crimson: #7a1025;
-  --gold: #c9a24b;
-  --ivory: #f7f0e1;
+  --wine: #641a28;
+  --ivory: #faf3e5;
   font-family: "Cormorant Garamond", Georgia, serif;
-  color: var(--crimson);
-  background: var(--crimson);
+  color: var(--wine);
+  background: var(--ivory);
 }
 * { box-sizing: border-box; }
 body { margin: 0; text-align: center; }
-main { background: var(--ivory) url("assets/backdrop.webp") center / 100% 100%; }
 h1, h2, h3, p { margin: 0; }
-h1, #thanks-title { font: 400 clamp(3.7rem, 8vw, 5rem)/1.08 "Great Vibes", cursive; }
-h2 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.03; }
-h3 { font-size: 1.5rem; }
-p { font-size: 1.2rem; line-height: 1.3; }
-a { color: inherit; }
-:focus-visible { outline: 3px solid #3c7149; outline-offset: 4px; }
-main { overflow-x: clip; }
-.entrance, .scene { position: relative; }
-.entrance, .family, .wedding, .reception, .closing {
-  background: url("assets/temple.webp") center / cover;
-}
-.entrance { height: 185svh; background-position: center top; }
-.sticky { position: sticky; top: 0; height: 100svh; }
-.entrance-stage, .story-stage, .window-stage { display: grid; place-items: center; }
-.doorway, .panel, .greeting { display: grid; justify-items: center; align-content: center; }
-.doorway { width: min(calc(100% - 4.5rem), 26.75rem); gap: 1.15rem; }
-.doorway p, .begin, .label {
-  font-size: .875rem;
-  text-transform: uppercase;
-  letter-spacing: .14em;
-}
-.hero-arch, .panel {
-  background-color: var(--ivory);
-  border: 3px solid var(--gold);
-  border-radius: 14rem 14rem .35rem .35rem;
-}
-.hero-arch { display: grid; align-items: center; width: 100%; height: min(27.5rem, 76svh); }
-.greeting { gap: .6rem; opacity: var(--title-opacity, 1); }
-.greeting h1 { font-size: clamp(3.3rem, 6.6vw, 5rem); }
-.divider { width: 10.6rem; max-width: 75%; height: 1.65rem; }
-.begin { text-decoration: none; }
-.begin::after { content: "⌄"; display: block; animation: beckon 1.6s ease-in-out infinite alternate; }
-@keyframes beckon { to { transform: translateY(.3rem); opacity: .55; } }
+h2 { font-size: clamp(1.95rem, 6.5vw, 3rem); line-height: 1.05; }
+h3 { font-size: clamp(1.45rem, 4.5vw, 1.85rem); line-height: 1.1; }
+p { font-size: clamp(1.18rem, 3.6vw, 1.4rem); line-height: 1.4; }
+a { color: inherit; text-underline-offset: .18em; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 
-.story-frame, .theater, .reception .panel {
-  color: var(--ivory);
-  background: url("assets/frame.webp") top center / 100% 55% no-repeat,
-              url("assets/archway.webp") bottom center / 100% 58% no-repeat;
+.invitation {
+  width: min(100%, 36rem);
+  margin-inline: auto;
 }
-.story-frame {
+.entrance {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 12fr 11fr 19.5fr 19.5fr 18fr 20fr;
+  align-items: center;
+  justify-items: center;
+  min-height: max(45rem, min(285vw, 100svh + 8rem));
+  padding-inline: 23%;
+  background: var(--ivory) url("assets/temple.webp") center / 100% 100% no-repeat;
+}
+.kannada {
+  grid-row: 2;
+  position: relative;
+  inset-inline-start: -4%;
+  font-family: "Noto Serif Kannada", "Kannada Sangam MN", "Tunga", serif;
+  font-size: clamp(.95rem, 3.25vw, 1.2rem);
+}
+.cover-title {
+  /* The hanging garland narrows the opening on the right near the arch. */
+  --cover-start-offset: -5.5%;
+  position: relative;
+  grid-row: 3 / 5;
+  align-self: start;
   display: grid;
   justify-items: center;
-  align-content: center;
-  gap: clamp(.5rem, 2.6svh, 1.4rem);
-  width: min(100%, 39.75rem);
-  height: 100%;
-}
-.story-frame h2 { font-size: clamp(1.75rem, 6vw, 2.65rem); }
-.story-line { font-style: italic; }
-.story-art {
-  display: grid;
-  width: min(100%, 39.75rem, 165svh);
-  mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
-}
-.story-art img {
-  display: block;
-  grid-area: 1 / 1;
+  gap: .4rem;
   width: 100%;
+  margin-top: clamp(.25rem, 1svh, .75rem);
+  transform: translateX(var(--cover-start-offset));
+}
+.cover-divider {
+  display: block;
+  width: min(92%, 11rem);
   height: auto;
 }
-.story-hands-near { visibility: hidden; }
-@media (prefers-reduced-motion: no-preference) {
-  .story[data-hands-pose] { height: 125svh; }
-  .story[data-hands-pose="near"] .story-hands-near { visibility: visible; }
-  .story[data-hands-pose="near"] .story-hands-clasp { opacity: 0; }
+.cover-title h1 {
+  font: 400 clamp(2.4rem, 10.1vw, 3.7rem)/1 "Great Vibes", cursive;
 }
-.portraits { height: 180svh; }
-.theater { position: relative; width: min(100%, 39.75rem); height: 100%; }
-.window-caption {
-  position: absolute;
-  top: 10%;
-  width: 100%;
-  z-index: 2;
-  font-size: 1rem;
+.cover-title h1 span { display: block; }
+/* Center the visible letterforms against the dividers, accounting for font overhang. */
+.cover-title h1 span:first-child { transform: translateX(-.058em); }
+.cover-title h1 span:last-child { transform: translateX(-.045em); }
+.weds {
+  margin-block: .3rem .65rem;
+  font: italic 400 clamp(1.15rem, 4vw, 1.5rem)/1 "Cormorant Garamond", Georgia, serif;
+  transform: translateX(-.09em);
+}
+.date, .scroll-cue {
+  font-size: clamp(.83rem, 2.6vw, 1rem);
+  letter-spacing: .13em;
   text-transform: uppercase;
-  letter-spacing: .14em;
-  pointer-events: none;
 }
-.window {
-  position: absolute;
-  width: min(48vw, 15.5rem);
-  height: min(46svh, 17.6rem);
-  background: transparent;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
-  opacity: var(--window-opacity, .8);
+.date { margin-top: .25rem; }
+.scroll-cue {
+  grid-row: 5;
+  padding: .4rem .65rem;
+  text-decoration: none;
 }
-.window.bride {
-  right: 5%;
-  top: 15%;
-  transform: translate(calc(-1 * var(--spread, 26%)), var(--lift, 0px)) rotate(var(--tilt, -4deg));
+.scroll-cue::after {
+  content: "";
+  display: block;
+  width: .4rem;
+  height: .4rem;
+  margin: .35rem auto .2rem;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
 }
-.window.groom {
-  left: 5%;
-  bottom: 2%;
-  transform: translate(var(--spread, 26%), calc(-1 * var(--lift, 0px))) rotate(calc(-1 * var(--tilt, -4deg)));
+.section {
+  display: grid;
+  place-items: center;
+  min-height: min(76svh, 40rem);
+  padding: clamp(4rem, 16vw, 6.5rem) clamp(1.5rem, 8vw, 3rem);
 }
-.window img { width: 100%; height: 100%; object-fit: contain; }
-.window .revealed { position: absolute; inset: 0; opacity: 0; transition: opacity .28s ease; }
-.window[aria-pressed="true"] .revealed { opacity: 1; }
-.passing-couple {
-  position: absolute;
-  bottom: 18%;
-  left: 50%;
-  width: min(85%, 23.7rem);
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-.ceremony-art img { width: 100%; height: 100%; object-fit: contain; }
-.tied-art { position: absolute; inset: 0; opacity: 0; transition: opacity .28s ease; }
-.blessed .tied-art { opacity: 1; }
-.family, .wedding, .reception, .closing {
+.section-content {
   display: grid;
   justify-items: center;
-  align-items: center;
-  padding: 3rem 1rem;
+  gap: 1.1rem;
+  width: min(100%, 26rem);
 }
-.family { min-height: 165svh; }
-.panel { width: min(93%, 26.75rem); padding: 4.5rem 1.5rem 2.4rem; gap: .8rem; }
-.panel h2 { font-size: clamp(1.65rem, 4vw, 2.6rem); }
-.family .panel { align-self: stretch; align-content: space-around; background: transparent; border: 0; }
-.family .panel h2, .family .panel h3 { font-size: 1.5rem; }
-.family .couple { opacity: var(--family-opacity, 1); }
-.couple { width: 100%; height: auto; max-height: 32rem; object-fit: contain; }
-.wedding { min-height: 190svh; }
-.ceremony-art {
-  position: relative;
-  width: 94%;
-  aspect-ratio: 2 / 3;
-  transform: translateX(var(--sway, -8px)) rotate(var(--lean, -3deg));
+.family { background: var(--ivory); }
+.story { background: var(--wine); color: var(--ivory); }
+.celebrations { background: #f3e4cb; }
+.closing { background: #243b30; color: var(--ivory); }
+.family-member { margin-top: .7rem; }
+.family-member p, .events p { margin-top: .35rem; }
+.events {
+  display: grid;
+  gap: 1.55rem;
+  width: 100%;
+  margin: .45rem 0 0;
+  padding: 0;
+  list-style: none;
 }
-#blessing-message:not(:empty) {
-  position: absolute; inset: auto 0 0;
-  background: var(--crimson); color: var(--ivory);
-  padding: .4rem; text-transform: uppercase; letter-spacing: .12em; font-size: .875rem;
-  animation: blessing-in .32s ease-out;
+.events li + li { padding-top: 1.55rem; border-top: 1px solid #641a2840; }
+.events a { display: inline-block; margin-top: .4rem; padding-block: .35rem; }
+#countdown {
+  font-size: clamp(1rem, 3.6vw, 1.4rem);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
-@keyframes blessing-in { from { transform: translateY(.6rem); opacity: 0; } }
-#blessing, .action {
-  color: var(--crimson); background: var(--gold); border: 1px solid var(--gold); border-radius: 3px;
-  padding: .6rem 1.25rem; font: inherit; text-decoration: none; cursor: pointer;
+.signature {
+  margin-top: .55rem;
+  font-style: italic;
 }
-#blessing { text-transform: uppercase; }
-#blessing:disabled { background: var(--crimson); color: var(--gold); cursor: default; }
-.reception { min-height: 180svh; }
-.reception .panel { width: min(100%, 41.5rem); border: 0; border-radius: 0; padding-top: 7rem; }
-.reception h2, .reception .label { color: #f5c66f; text-transform: uppercase; }
-.reception .couple { width: min(100%, 20rem); }
-.closing { min-height: 140svh; }
-.closing .panel { background: var(--ivory) url("assets/arch.svg") center / 100% 100%; gap: 1.25rem; }
-#thanks-title { font-size: 4rem; }
-.lamp { width: 3.25rem; height: 5.6rem; }
-#countdown { font-variant-numeric: tabular-nums; }
-.note { font-style: italic; }
-@media (prefers-reduced-motion: reduce) {
-  .entrance, .portraits { height: auto; }
-  .sticky { position: relative; }
-  .window, .ceremony-art { transform: none; opacity: 1; }
-  .passing-couple { width: min(44%, 14rem); bottom: 12%; }
-  .greeting, .family .couple { opacity: 1; }
-  .begin::after, #blessing-message { animation: none; }
-  .window .revealed, .tied-art { transition: none; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .cover-title {
+    transform: translate(
+      calc(var(--cover-start-offset) * (1 - var(--cover-progress, 0))),
+      var(--cover-shift, 0px)
+    );
+  }
+  .scroll-cue {
+    opacity: var(--scroll-cue-opacity, 1);
+    visibility: var(--scroll-cue-visibility, visible);
+  }
+  .scroll-cue::after { animation: beckon 1.5s ease-in-out 3 alternate; }
+  .section-content.is-entering { animation: section-enter 320ms cubic-bezier(.18, .8, .32, 1) both; }
+  @keyframes beckon {
+    to { transform: translateY(.3rem) rotate(45deg); opacity: .55; }
+  }
+  @keyframes section-enter {
+    from { transform: translateY(.85rem); opacity: .5; }
+  }
 }

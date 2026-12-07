@@ -4,112 +4,73 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#7a1025">
-    <meta name="description" content="Celebrate a Mangalorean wedding on 31 January 2027 and join the reception on 1 February.">
+    <meta name="description" content="Celebrate the wedding of Shathin and Madhuri on 31 January 2027.">
     <title>Shathin &amp; Madhuri | Madime</title>
     <link rel="stylesheet" href="styles.css">
     <script src="invitation.js" defer></script>
   </head>
   <body>
-    <main>
+    <main class="invitation">
       <header class="entrance">
-        <div class="sticky entrance-stage">
-          <div class="doorway">
-            <p>A Mangalorean Wedding</p>
-            <div class="hero-arch">
-              <div class="greeting">
-                <h1>Celebrate<br>with us</h1>
-                <img class="divider" src="assets/divider.svg" alt="">
-              </div>
-            </div>
-            <p>31 January 2027 · Mangalore</p>
-            <a class="begin" href="#story">Scroll to begin the story</a>
-          </div>
+        <p class="kannada" lang="kn"><span aria-hidden="true">||</span> ಶುಭ ವಿವಾಹ <span aria-hidden="true">||</span></p>
+        <div class="cover-title">
+          <img class="cover-divider" src="assets/temple-divider.png" width="294" height="42" alt="">
+          <h1><span>Shathin</span> <span class="weds">Weds</span> <span>Madhuri</span></h1>
+          <img class="cover-divider" src="assets/temple-divider.png" width="294" height="42" alt="">
+          <time class="date" datetime="2027-01-31">31 January 2027</time>
         </div>
+        <a class="scroll-cue" href="#family"><span>Scroll</span></a>
       </header>
 
-      <section class="scene story" id="story" aria-labelledby="story-title">
-        <div class="sticky story-stage">
-          <div class="story-frame">
-            <h2 id="story-title">From here to forever</h2>
-            <div class="story-art">
-              <img class="story-hands-near" src="assets/story-hands-touch.webp" width="1100" height="380" alt="" aria-hidden="true">
-              <img class="story-hands-clasp" src="assets/story-hands-clasp.webp" width="1100" height="380"
-                   alt="Illustration of Shathin and Madhuri holding hands">
-            </div>
-            <p class="story-line">Two souls. A lifetime of togetherness.</p>
+      <section class="section family" id="family" aria-labelledby="family-title">
+        <div class="section-content">
+          <h2 id="family-title">Together with our families</h2>
+          <p>With the blessings of our elders, we invite you to join us as we celebrate our wedding.</p>
+          <div class="family-member">
+            <h3>Shathin R Rao</h3>
+            <p>Son of Raghuram Rao K &amp; Asha R Rao</p>
+          </div>
+          <div class="family-member">
+            <h3>Madhuri Somayaji</h3>
+            <p>Daughter of Madhava Somayaji &amp; Manjula Somayaji</p>
           </div>
         </div>
       </section>
 
-      <section class="scene portraits" id="portraits" aria-labelledby="portraits-title">
-        <div class="sticky window-stage">
-          <div class="theater">
-            <h2 class="window-caption" id="portraits-title">Tap the windows to meet us</h2>
-            <button class="window bride" type="button" aria-label="Meet Madhuri" aria-pressed="false">
-              <img src="assets/window.webp" alt="">
-              <img class="revealed" src="assets/window-madhuri.webp" alt="">
-            </button>
-            <button class="window groom" type="button" aria-label="Meet Shathin" aria-pressed="false">
-              <img src="assets/window.webp" alt="">
-              <img class="revealed" src="assets/window-shathin.webp" alt="">
-            </button>
-          </div>
-        </div>
-        <img class="passing-couple" src="assets/couple.webp" alt="Shathin and Madhuri standing together">
-      </section>
-
-      <section class="scene family" aria-labelledby="family-title">
-        <div class="panel">
-          <h2 id="family-title">Come make our day beautiful with</h2>
-          <h3>Shathin R Rao</h3>
-          <p>son of Raghuram Rao K &amp; Asha R Rao</p>
-          <h3>Madhuri Somayaji</h3>
-          <p>daughter of Madhava Somayaji &amp; Manjula Somayaji</p>
-          <img class="couple" src="assets/family.webp" alt="The couple seated at the sacred fire" loading="lazy">
+      <section class="section story" id="story" aria-labelledby="story-title">
+        <div class="section-content">
+          <h2 id="story-title">Our Story</h2>
+          <p>As we begin our life together, we’re looking forward to celebrating with the family and friends who have been part of our journey.</p>
         </div>
       </section>
 
-      <section class="scene wedding" aria-labelledby="wedding-title">
-        <div class="panel">
-          <h2 id="wedding-title">Madime</h2>
-          <p class="label">The wedding ceremony</p>
-          <div class="ceremony-art">
-            <img src="assets/ceremony.webp" alt="Shathin garlanding Madhuri" loading="lazy">
-            <img class="tied-art" src="assets/tied.webp" alt="Madhuri garlanding Shathin" loading="lazy" aria-hidden="true">
-            <p id="blessing-message" role="status"></p>
-          </div>
-          <button id="blessing" type="button" hidden>Get them married</button>
-          <img class="divider" src="assets/divider.svg" alt="">
-          <h3><time datetime="2027-01-31">Sunday, 31st January 2027</time></h3>
-          <p>Muhurtham: [Time TBD]</p>
-          <p>[Wedding Venue Name, Address]</p>
-          <p class="note">Wedding directions to follow</p>
-          <a class="action" href="assets/wedding.ics" download>Add Wedding to Calendar</a>
+      <section class="section celebrations" id="celebrations" aria-labelledby="celebrations-title">
+        <div class="section-content">
+          <h2 id="celebrations-title">The Celebrations</h2>
+          <ul class="events">
+            <li>
+              <h3>Wedding</h3>
+              <p><time datetime="2027-01-31">Sunday, 31 January 2027</time></p>
+              <a href="assets/wedding.ics" download>Add to calendar<span class="visually-hidden"> for the wedding</span></a>
+            </li>
+            <li>
+              <h3>Satyanarayana Pooje</h3>
+              <p>Details to follow</p>
+            </li>
+            <li>
+              <h3>Reception</h3>
+              <p><time datetime="2027-02-01">Monday, 1 February 2027</time></p>
+              <a href="assets/reception.ics" download>Add to calendar<span class="visually-hidden"> for the reception</span></a>
+            </li>
+          </ul>
         </div>
       </section>
 
-      <section class="scene reception" aria-labelledby="reception-title">
-        <div class="panel framed">
-          <h2 id="reception-title">Post Madime</h2>
-          <p class="label">The reception ceremony</p>
-          <img class="couple" src="assets/reception.webp" alt="Shathin and Madhuri in matching blue reception attire" loading="lazy">
-          <img class="divider" src="assets/divider.svg" alt="">
-          <h3><time datetime="2027-02-01">Monday, 1st February 2027</time></h3>
-          <p>Time: [Time TBD]</p>
-          <p>[Reception Venue Name, Address]</p>
-          <p class="note">Reception directions to follow</p>
-          <a class="action" href="assets/reception.ics" download>Add Reception to Calendar</a>
-        </div>
-      </section>
-
-      <section class="scene closing" aria-labelledby="thanks-title">
-        <div class="panel">
-          <h2 id="thanks-title">Thank you,<br><i>with love</i></h2>
-          <img class="divider" src="assets/divider.svg" alt="">
-          <p>Counting down to forever</p>
+      <section class="section closing" id="closing" aria-labelledby="countdown-title">
+        <div class="section-content">
+          <h2 id="countdown-title">Counting down to our wedding</h2>
           <time id="countdown" datetime="2027-01-31T00:00:00+05:30">31 January 2027</time>
-          <img class="lamp" src="assets/lamp.svg" alt="" loading="lazy">
-          <p>Shathin &amp; Madhuri</p>
+          <p class="signature">With love,<br>Shathin &amp; Madhuri</p>
         </div>
       </section>
     </main>
