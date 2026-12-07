@@ -77,10 +77,28 @@ a { color: inherit; text-underline-offset: .18em; }
   text-transform: uppercase;
 }
 .date { margin-top: .25rem; }
-.scroll-cue {
+.cover-actions {
+  position: relative;
   grid-row: 5;
+}
+.scroll-cue {
+  display: block;
   padding: .4rem .65rem;
   text-decoration: none;
+}
+.events-jump {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: .8rem;
+  border: 1px solid #641a2870;
+  background: var(--ivory);
+  text-decoration: none;
+  white-space: nowrap;
 }
 .scroll-cue::after {
   content: "";
@@ -106,7 +124,7 @@ a { color: inherit; text-underline-offset: .18em; }
 }
 .family { background: var(--ivory); }
 .story { background: var(--wine); color: var(--ivory); }
-.celebrations { background: #f3e4cb; }
+.events-section { background: #f3e4cb; }
 .closing {
   position: relative;
   isolation: isolate;
@@ -167,7 +185,27 @@ a { color: inherit; text-underline-offset: .18em; }
   list-style: none;
 }
 .events li + li { padding-top: 1.55rem; border-top: 1px solid #641a2840; }
-.events a { display: inline-block; margin-top: .4rem; padding-block: .35rem; }
+.events .calendar-button { margin-top: .8rem; }
+.calendar-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px solid currentColor;
+  padding: .45rem 1rem;
+  text-decoration: none;
+}
+.calendar-batch {
+  width: 100%;
+  margin-top: .45rem;
+  padding-top: 1.55rem;
+  border-top: 1px solid #641a2840;
+}
+.calendar-batch .calendar-button {
+  color: var(--ivory);
+  background: var(--wine);
+  border-color: var(--wine);
+}
 #countdown {
   padding-block: .5rem;
   border-block: 1px solid #b89a8466;
@@ -186,9 +224,8 @@ a { color: inherit; text-underline-offset: .18em; }
   white-space: nowrap;
 }
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
   .kannada, .cover-title { transform: translateY(var(--cover-shift, 0px)); }
-  .scroll-cue {
+  .cover-actions {
     opacity: var(--scroll-cue-opacity, 1);
     visibility: var(--scroll-cue-visibility, visible);
   }

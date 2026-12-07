@@ -4,7 +4,7 @@ A responsive, static wedding invitation for Shathin and Madhuri, based on the Ho
 
 Open `index.html` directly, or run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and visit <http://127.0.0.1:8000>.
 
-Edit the invitation details in `index.html`. The countdown reads the timestamp on the closing section’s time element. The calendar downloads in `assets/` reserve each full day until event times are confirmed.
+Edit event details and Google Calendar links in `index.html`. Update the individual and combined calendar downloads in `assets/` when event dates, times, or venues change. The Pooje is an all-day placeholder until its time is confirmed. The countdown reads the timestamp on the closing section’s time element.
 
 ## Invitation TODO
 
@@ -19,7 +19,7 @@ Edit the invitation details in `index.html`. The countdown reads the timestamp o
   - [ ] Select reference photos and agree on the illustration style and poses. Review the additional wedding illustration from the published phone design and both garlanding poses as part of the set.
 - [ ] Refine text alignment and sizing throughout the invitation for phone screens.
 - [ ] Add programme details, including the venue and location for each event, once confirmed.
-- [ ] Rename “Vivah” to “Wedding” in the wedding calendar download (`assets/wedding.ics`).
+- [x] Rename “Vivah” to “Wedding” in the wedding calendar download (`assets/wedding.ics`).
 - [ ] Recheck the “Get them married” illustrations after regeneration. Prevent the overlapping figures shown in screenshot 2, including during the state change.
 - [ ] Blend the leading edge of the Post Madime reception section into the surrounding artwork. Check against the hard cut in screenshot 3.
 - [ ] Show the invitation on phones only. On other devices, display a simple message such as “Designed for mobile. Please open this invitation on your phone.”
@@ -36,6 +36,7 @@ Edit the invitation details in `index.html`. The countdown reads the timestamp o
 - [ ] Update the opening sequence to include “Helloooo!” and the “on” lead-in to the date. Check their placement against the pinned doorway as it scrolls.
 - [ ] Add the “from two souls…” beat to the carved-window scene. Compare the updated frame layers and their timing on a phone, alongside the existing window-spacing and tap-cue tasks.
 - [ ] Revise the family-to-wedding transition. Introduce the family with “Come, make our day beautiful”, carry “and join us at our big day of” into the ceremony, and show Shathin and Madhuri’s names there. Check the additional wedding illustration and revised reception frame layers against the phone preview.
-- [ ] Update the wedding details to Sunday, 31 January 2027 at 9 AM IST, Guru Narasimha Kalyana Mantapa, Saligrama. Connect the location button to the published destination and update the wedding calendar download. The reception time and venue are still pending. [Wedding map](https://maps.app.goo.gl/8fgKSyZA3yxa6TTC8)
+- [x] Publish the wedding, Sathyanarayana Pooje, and reception details with maps, Google Calendar links, and a combined calendar download.
+- [ ] Confirm the Sathyanarayana Pooje start time and update its calendar entries.
 
 Compare each change with the [published invitation](https://regular-guest-008419.framer.app/) at phone width before moving on to the next scene.
