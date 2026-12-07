@@ -38,21 +38,19 @@ document.fonts.ready.then(scheduleCoverUpdate);
 scheduleCoverUpdate();
 
 const countdown = document.querySelector("#countdown");
-const weddingDay = Date.parse(countdown.dateTime);
+const weddingDay = Date.parse(document.querySelector("#wedding-date").dateTime);
 
 function updateCountdown() {
-  const remaining = Math.max(0, Math.ceil((weddingDay - Date.now()) / 1000));
-  if (remaining === 0) {
-    countdown.textContent = "31 January 2027";
-    return;
-  }
+  const remaining = weddingDay - Date.now();
+  countdown.hidden = remaining <= 0;
+  if (countdown.hidden) return;
 
-  const days = Math.floor(remaining / 86400);
-  const hours = Math.floor(remaining / 3600) % 24;
-  const minutes = Math.floor(remaining / 60) % 60;
-  const seconds = remaining % 60;
-  countdown.textContent = `${days}d · ${hours}h · ${minutes}m · ${seconds}s`;
-  window.setTimeout(updateCountdown, 1000);
+  const totalMinutes = Math.floor(remaining / 60000);
+  const days = Math.floor(totalMinutes / 1440);
+  const hours = Math.floor(totalMinutes / 60) % 24;
+  const minutes = totalMinutes % 60;
+  countdown.textContent = `${days} ${days === 1 ? "day" : "days"} · ${hours} hrs · ${minutes} min`;
+  window.setTimeout(updateCountdown, (remaining % 60000) + 1);
 }
 
 updateCountdown();
