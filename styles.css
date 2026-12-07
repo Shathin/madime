@@ -41,14 +41,10 @@ a { color: inherit; text-underline-offset: .18em; }
 }
 .kannada {
   grid-row: 2;
-  position: relative;
-  inset-inline-start: -4%;
   font-family: "Noto Serif Kannada", "Kannada Sangam MN", "Tunga", serif;
   font-size: clamp(.95rem, 3.25vw, 1.2rem);
 }
 .cover-title {
-  /* The hanging garland narrows the opening on the right near the arch. */
-  --cover-start-offset: -5.5%;
   position: relative;
   grid-row: 3 / 5;
   align-self: start;
@@ -57,7 +53,6 @@ a { color: inherit; text-underline-offset: .18em; }
   gap: .4rem;
   width: 100%;
   margin-top: clamp(.25rem, 1svh, .75rem);
-  transform: translateX(var(--cover-start-offset));
 }
 .cover-divider {
   display: block;
@@ -144,12 +139,7 @@ a { color: inherit; text-underline-offset: .18em; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .cover-title {
-    transform: translate(
-      calc(var(--cover-start-offset) * (1 - var(--cover-progress, 0))),
-      var(--cover-shift, 0px)
-    );
-  }
+  .cover-title { transform: translateY(var(--cover-shift, 0px)); }
   .scroll-cue {
     opacity: var(--scroll-cue-opacity, 1);
     visibility: var(--scroll-cue-visibility, visible);

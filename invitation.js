@@ -22,7 +22,6 @@ function updateCover() {
   const opacity = Math.max(0, 1 - progress / .6);
 
   entrance.style.setProperty("--cover-shift", `${shift}px`);
-  entrance.style.setProperty("--cover-progress", progress);
   entrance.style.setProperty("--scroll-cue-opacity", opacity);
   entrance.style.setProperty("--scroll-cue-visibility", opacity === 0 ? "hidden" : "visible");
 }
