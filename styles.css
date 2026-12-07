@@ -11,6 +11,8 @@
 :root {
   --wine: #641a28;
   --ivory: #faf3e5;
+  --event-green: #12291c;
+  --invitation-max-width: 36rem;
   font-family: "Cormorant Garamond", Georgia, serif;
   color: var(--wine);
   background: var(--ivory);
@@ -25,7 +27,7 @@ a { color: inherit; text-underline-offset: .18em; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 
 .invitation {
-  width: min(100%, 36rem);
+  width: min(100%, var(--invitation-max-width));
   margin-inline: auto;
 }
 .entrance {
@@ -87,19 +89,22 @@ a { color: inherit; text-underline-offset: .18em; }
   text-decoration: none;
 }
 .events-jump {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  translate: -50% 0;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding-inline: .8rem;
-  border: 1px solid #641a2870;
-  background: var(--ivory);
-  text-decoration: none;
-  white-space: nowrap;
+  position: fixed;
+  z-index: 2;
+  right: max(
+    calc(.75rem + env(safe-area-inset-right, 0px)),
+    calc((100% - var(--invitation-max-width)) / 2 + .75rem)
+  );
+  bottom: calc(.75rem + env(safe-area-inset-bottom, 0px));
+  width: 44px;
+  height: 44px;
+  border: 1px solid #f1dba9;
+  border-radius: 50%;
+  background: var(--event-green);
+  color: #f1dba9;
 }
+.events-jump:not([hidden]) { display: grid; place-items: center; }
+.events-jump:focus-visible { outline-color: var(--event-green); outline-offset: 2px; }
 .scroll-cue::after {
   content: "";
   display: block;
@@ -124,7 +129,28 @@ a { color: inherit; text-underline-offset: .18em; }
 }
 .family { background: var(--ivory); }
 .story { background: var(--wine); color: var(--ivory); }
-.events-section { background: #f3e4cb; }
+.events-section {
+  --event-card: #fffaf0;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--event-green);
+  color: #fff4df;
+  padding-block: clamp(2.5rem, 8svh, 4rem);
+}
+.events-section::before, .events-section::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(76%, 26rem);
+  aspect-ratio: 1;
+  background: url("assets/countdown-medallion.webp") center / contain no-repeat;
+  opacity: .64;
+  pointer-events: none;
+}
+.events-section::before { top: -9%; left: -30%; }
+.events-section::after { bottom: -9%; right: -30%; }
+#events-title { font: 400 clamp(3rem, 11vw, 3.5rem)/1 "Cormorant Garamond", Georgia, serif; }
 .closing {
   position: relative;
   isolation: isolate;
@@ -175,36 +201,75 @@ a { color: inherit; text-underline-offset: .18em; }
   height: auto;
 }
 .family-member { margin-top: .7rem; }
-.family-member p, .events p { margin-top: .35rem; }
+.family-member p { margin-top: .35rem; }
 .events {
   display: grid;
-  gap: 1.55rem;
+  gap: .95rem;
   width: 100%;
-  margin: .45rem 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
-.events li + li { padding-top: 1.55rem; border-top: 1px solid #641a2840; }
-.events .calendar-button { margin-top: .8rem; }
-.calendar-button {
+.events li {
+  display: grid;
+  gap: .3rem;
+  padding: .95rem .85rem .85rem;
+  border: 1px solid #ac854f60;
+  border-radius: 2.375rem;
+  background: var(--event-card);
+  color: #233c30;
+}
+.events h3 { font-size: clamp(1.75rem, 5.5vw, 2rem); font-weight: 500; line-height: 1; }
+.events p { font-size: clamp(1.08rem, 4.4vw, 1.2rem); line-height: 1.24; }
+.events .event-date {
+  color: #476052;
+  font: 400 .7rem/1.4 system-ui, sans-serif;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.event-venue { color: #476052; }
+.event-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 .5rem;
+  margin-top: .45rem;
+}
+.event-actions a, .calendar-batch {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  border: 1px solid currentColor;
-  padding: .45rem 1rem;
+  font-weight: 500;
   text-decoration: none;
 }
-.calendar-batch {
-  width: 100%;
-  margin-top: .45rem;
-  padding-top: 1.55rem;
-  border-top: 1px solid #641a2840;
+.event-actions a {
+  padding-inline: .65rem;
+  font-size: .9rem;
 }
-.calendar-batch .calendar-button {
-  color: var(--ivory);
-  background: var(--wine);
-  border-color: var(--wine);
+.event-actions a::before, .calendar-batch::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 6px 0;
+  border: 1px solid #a9b4a6;
+  border-radius: 999px;
+  pointer-events: none;
+}
+.event-actions .calendar-button::before {
+  border-color: #c7d2c2;
+  background: #e6ece0;
+}
+.calendar-batch {
+  padding-inline: .85rem;
+  font-size: .9rem;
+  color: var(--event-green);
+}
+.calendar-batch::before {
+  border-color: #f1dba9;
+  background: #f1dba9;
 }
 #countdown {
   padding-block: .5rem;
@@ -225,6 +290,10 @@ a { color: inherit; text-underline-offset: .18em; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .kannada, .cover-title { transform: translateY(var(--cover-shift, 0px)); }
+  .events-jump:not([hidden]) {
+    animation: events-jump-in 220ms ease-out both;
+    transform-origin: bottom right;
+  }
   .cover-actions {
     opacity: var(--scroll-cue-opacity, 1);
     visibility: var(--scroll-cue-visibility, visible);
@@ -233,6 +302,9 @@ a { color: inherit; text-underline-offset: .18em; }
   .section-content.is-entering { animation: section-enter 320ms cubic-bezier(.18, .8, .32, 1) both; }
   @keyframes beckon {
     to { transform: translateY(.3rem) rotate(45deg); opacity: .55; }
+  }
+  @keyframes events-jump-in {
+    from { opacity: 0; transform: scale(.88); }
   }
   @keyframes section-enter {
     from { transform: translateY(.85rem); opacity: .5; }

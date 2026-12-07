@@ -3,11 +3,13 @@ const coverTitle = entrance.querySelector(".cover-title");
 const weds = coverTitle.querySelector(".weds");
 const scrollCue = entrance.querySelector(".scroll-cue");
 const scrollLabel = scrollCue.querySelector("span");
+const eventsJump = document.querySelector(".events-jump");
+const eventsSection = document.querySelector("#events");
 const coverMotion = window.matchMedia("(prefers-reduced-motion: no-preference)");
 const coverScrollRate = 1.5;
 // Pixels below the original Scroll label. Use a negative value to stop higher.
 const coverStopOffset = 0;
-let coverFrame;
+let scrollFrame;
 
 function coverTravel(coverTop) {
   const cueText = scrollLabel.getBoundingClientRect();
@@ -16,11 +18,17 @@ function coverTravel(coverTop) {
   return Math.max(0, cueTextCenter + coverStopOffset - wedsCenter);
 }
 
-function updateCover() {
-  coverFrame = undefined;
+function updateScrollEffects() {
+  scrollFrame = undefined;
+  const coverBounds = entrance.getBoundingClientRect();
+  const shortcutStyle = getComputedStyle(eventsJump);
+  const shortcutRoom = parseFloat(shortcutStyle.height) + 2 * parseFloat(shortcutStyle.bottom);
+  const hideEventsJump = coverBounds.bottom > window.innerHeight - shortcutRoom
+    || eventsSection.getBoundingClientRect().top <= 0;
+  if (eventsJump.hidden !== hideEventsJump) eventsJump.hidden = hideEventsJump;
   if (!coverMotion.matches) return;
 
-  const coverTop = entrance.getBoundingClientRect().top;
+  const coverTop = coverBounds.top;
   const scrolled = Math.max(0, -coverTop);
   const distance = coverTravel(coverTop);
   const shift = Math.min(distance, scrolled * coverScrollRate);
@@ -32,14 +40,14 @@ function updateCover() {
   entrance.style.setProperty("--scroll-cue-visibility", opacity === 0 ? "hidden" : "visible");
 }
 
-function scheduleCoverUpdate() {
-  if (coverFrame === undefined) coverFrame = requestAnimationFrame(updateCover);
+function scheduleScrollUpdate() {
+  if (scrollFrame === undefined) scrollFrame = requestAnimationFrame(updateScrollEffects);
 }
 
-window.addEventListener("scroll", scheduleCoverUpdate, { passive: true });
-window.addEventListener("resize", scheduleCoverUpdate);
-window.addEventListener("pageshow", scheduleCoverUpdate);
-coverMotion.addEventListener("change", scheduleCoverUpdate);
+window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
+window.addEventListener("resize", scheduleScrollUpdate);
+window.addEventListener("pageshow", scheduleScrollUpdate);
+coverMotion.addEventListener("change", scheduleScrollUpdate);
 scrollCue.addEventListener("click", (event) => {
   if (!coverMotion.matches || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
@@ -53,8 +61,8 @@ scrollCue.addEventListener("click", (event) => {
     behavior: "smooth"
   });
 });
-document.fonts.ready.then(scheduleCoverUpdate);
-scheduleCoverUpdate();
+document.fonts.ready.then(scheduleScrollUpdate);
+scheduleScrollUpdate();
 
 const countdown = document.querySelector("#countdown");
 const weddingDay = Date.parse(document.querySelector("#wedding-date").dateTime);
