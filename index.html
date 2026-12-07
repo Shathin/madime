@@ -41,7 +41,7 @@
           <time class="date" datetime="2027-01-31">31 January 2027</time>
         </div>
         <div class="cover-actions">
-          <a class="scroll-cue" href="#family"><span>Scroll</span></a>
+          <a class="scroll-cue" href="#story"><span>Scroll</span></a>
         </div>
       </header>
 
@@ -62,6 +62,67 @@
         </svg>
       </a>
 
+      <section class="story" id="story" aria-labelledby="story-title">
+        <div class="story-door-scene">
+          <div class="story-door-stage">
+            <h2 id="story-title">Our Story</h2>
+            <div class="story-doors">
+              <div class="story-door-pair">
+                <button
+                  class="story-door"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="shathin-dialogue"
+                  aria-label="Open Shathin’s door"
+                  data-name="Shathin"
+                >
+                  <img src="assets/window-shathin.webp" width="768" height="1024" alt="" loading="lazy" />
+                  <span class="story-door-shutters" aria-hidden="true"></span>
+                </button>
+                <p class="story-dialogue" id="shathin-dialogue" hidden>Will you be my forever</p>
+              </div>
+              <div class="story-door-pair">
+                <button
+                  class="story-door"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="madhuri-dialogue"
+                  aria-label="Open Madhuri’s door"
+                  data-name="Madhuri"
+                >
+                  <img src="assets/window-madhuri.webp" width="768" height="1024" alt="" loading="lazy" />
+                  <span class="story-door-shutters" aria-hidden="true"></span>
+                </button>
+                <p class="story-dialogue" id="madhuri-dialogue" hidden>Forever and evermore</p>
+              </div>
+            </div>
+            <p class="story-door-cue">Tap the doors</p>
+          </div>
+        </div>
+
+        <section class="story-hands" aria-labelledby="story-hands-title">
+          <div class="section story-hands-stage">
+            <div class="section-content">
+              <h3 id="story-hands-title">From here to forever</h3>
+              <div class="story-hands-art" role="img" aria-label="Shathin and Madhuri reaching for each other and holding hands">
+                <img class="story-hands-reach" src="assets/story-hands-touch.webp" width="1100" height="380" alt="" loading="lazy" />
+                <img class="story-hands-clasp" src="assets/story-hands-clasp.webp" width="1100" height="380" alt="" loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section story-about" aria-labelledby="story-about-title">
+          <div class="section-content">
+            <h3 id="story-about-title">About us</h3>
+            <p>
+              As we begin our life together, we’re looking forward to celebrating
+              with the family and friends who have been part of our journey.
+            </p>
+          </div>
+        </section>
+      </section>
+
       <section
         class="section family"
         id="family"
@@ -81,16 +142,6 @@
             <h3>Madhuri Somayaji</h3>
             <p>Daughter of Madhava Somayaji &amp; Manjula Somayaji</p>
           </div>
-        </div>
-      </section>
-
-      <section class="section story" id="story" aria-labelledby="story-title">
-        <div class="section-content">
-          <h2 id="story-title">Our Story</h2>
-          <p>
-            As we begin our life together, we’re looking forward to celebrating
-            with the family and friends who have been part of our journey.
-          </p>
         </div>
       </section>
 

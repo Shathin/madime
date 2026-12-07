@@ -5,7 +5,12 @@ const scrollCue = entrance.querySelector(".scroll-cue");
 const scrollLabel = scrollCue.querySelector("span");
 const eventsJump = document.querySelector(".events-jump");
 const eventsSection = document.querySelector("#events");
-const coverMotion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+const storyDoorStage = document.querySelector(".story-door-stage");
+const storyDoorCue = storyDoorStage.querySelector(".story-door-cue");
+const storyDoors = Array.from(storyDoorStage.querySelectorAll(".story-door"));
+const storyHands = document.querySelector(".story-hands");
+const storyHandsStage = storyHands.querySelector(".story-hands-stage");
+const motionPreference = window.matchMedia("(prefers-reduced-motion: no-preference)");
 const coverScrollRate = 1.5;
 // Pixels below the original Scroll label. Use a negative value to stop higher.
 const coverStopOffset = 0;
@@ -24,9 +29,17 @@ function updateScrollEffects() {
   const shortcutStyle = getComputedStyle(eventsJump);
   const shortcutRoom = parseFloat(shortcutStyle.height) + 2 * parseFloat(shortcutStyle.bottom);
   const hideEventsJump = coverBounds.bottom > window.innerHeight - shortcutRoom
-    || eventsSection.getBoundingClientRect().top <= 0;
+    || eventsSection.getBoundingClientRect().top <= 1;
   if (eventsJump.hidden !== hideEventsJump) eventsJump.hidden = hideEventsJump;
-  if (!coverMotion.matches) return;
+  if (!motionPreference.matches) return;
+
+  const doorTop = storyDoorStage.getBoundingClientRect().top;
+  storyDoorStage.classList.toggle("is-centered", Math.abs(doorTop) < 3);
+
+  const handsBounds = storyHands.getBoundingClientRect();
+  const handsTravel = Math.max(1, handsBounds.height - storyHandsStage.offsetHeight);
+  const handsProgress = Math.min(1, Math.max(0, -handsBounds.top / handsTravel));
+  storyHands.style.setProperty("--hand-clasp", handsProgress);
 
   const coverTop = coverBounds.top;
   const scrolled = Math.max(0, -coverTop);
@@ -47,9 +60,9 @@ function scheduleScrollUpdate() {
 window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
 window.addEventListener("resize", scheduleScrollUpdate);
 window.addEventListener("pageshow", scheduleScrollUpdate);
-coverMotion.addEventListener("change", scheduleScrollUpdate);
+motionPreference.addEventListener("change", scheduleScrollUpdate);
 scrollCue.addEventListener("click", (event) => {
-  if (!coverMotion.matches || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (!motionPreference.matches || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
   const coverTop = entrance.getBoundingClientRect().top;
   const distance = coverTravel(coverTop);
@@ -63,6 +76,17 @@ scrollCue.addEventListener("click", (event) => {
 });
 document.fonts.ready.then(scheduleScrollUpdate);
 scheduleScrollUpdate();
+
+for (const door of storyDoors) {
+  const dialogue = document.getElementById(door.getAttribute("aria-controls"));
+  door.addEventListener("click", () => {
+    const open = door.getAttribute("aria-expanded") !== "true";
+    door.setAttribute("aria-expanded", String(open));
+    door.setAttribute("aria-label", `${open ? "Close" : "Open"} ${door.dataset.name}’s door`);
+    dialogue.hidden = !open;
+    storyDoorCue.toggleAttribute("data-complete", storyDoors.every(item => item.getAttribute("aria-expanded") === "true"));
+  });
+}
 
 const countdown = document.querySelector("#countdown");
 const weddingDay = Date.parse(document.querySelector("#wedding-date").dateTime);
