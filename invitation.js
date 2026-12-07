@@ -5,11 +5,11 @@ const scrollCue = entrance.querySelector(".scroll-cue");
 const scrollLabel = scrollCue.querySelector("span");
 const eventsJump = document.querySelector(".events-jump");
 const eventsSection = document.querySelector("#events");
-const storyDoorStage = document.querySelector(".story-door-stage");
+const storyDoorScene = document.querySelector(".story-door-scene");
+const storyDoorStage = storyDoorScene.querySelector(".story-door-stage");
 const storyDoorCue = storyDoorStage.querySelector(".story-door-cue");
+const [shathinDoorPair, madhuriDoorPair] = storyDoorStage.querySelectorAll(".story-door-pair");
 const storyDoors = Array.from(storyDoorStage.querySelectorAll(".story-door"));
-const storyHands = document.querySelector(".story-hands");
-const storyHandsStage = storyHands.querySelector(".story-hands-stage");
 const motionPreference = window.matchMedia("(prefers-reduced-motion: no-preference)");
 const coverScrollRate = 1.5;
 // Pixels below the original Scroll label. Use a negative value to stop higher.
@@ -33,13 +33,19 @@ function updateScrollEffects() {
   if (eventsJump.hidden !== hideEventsJump) eventsJump.hidden = hideEventsJump;
   if (!motionPreference.matches) return;
 
-  const doorTop = storyDoorStage.getBoundingClientRect().top;
-  storyDoorStage.classList.toggle("is-centered", Math.abs(doorTop) < 3);
-
-  const handsBounds = storyHands.getBoundingClientRect();
-  const handsTravel = Math.max(1, handsBounds.height - storyHandsStage.offsetHeight);
-  const handsProgress = Math.min(1, Math.max(0, -handsBounds.top / handsTravel));
-  storyHands.style.setProperty("--hand-clasp", handsProgress);
+  const doorBounds = storyDoorScene.getBoundingClientRect();
+  const stageHeight = storyDoorStage.offsetHeight;
+  const doorScroll = -doorBounds.top;
+  // Keep the entrance distance independent of the extra scroll space for the shake.
+  const viewportHeight = window.innerHeight;
+  const settleDistance = Math.min(stageHeight * .23, Math.max(0, doorBounds.height - stageHeight));
+  const doorProgress = Math.min(1, Math.max(0, (viewportHeight + doorScroll) / (viewportHeight + settleDistance)));
+  const remainingTravel = (1 - doorProgress) * (1 - .5 * doorProgress);
+  const lowerDoorTravel = stageHeight - shathinDoorPair.offsetTop + 4;
+  const upperDoorTravel = madhuriDoorPair.offsetTop + madhuriDoorPair.offsetHeight + 4;
+  storyDoorStage.style.setProperty("--shathin-door-shift", `${lowerDoorTravel * remainingTravel}px`);
+  storyDoorStage.style.setProperty("--madhuri-door-shift", `${-upperDoorTravel * remainingTravel}px`);
+  storyDoorStage.classList.toggle("is-settled", doorProgress === 1 && doorBounds.bottom > 0);
 
   const coverTop = coverBounds.top;
   const scrolled = Math.max(0, -coverTop);

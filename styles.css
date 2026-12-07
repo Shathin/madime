@@ -128,28 +128,33 @@ a { color: inherit; text-underline-offset: .18em; }
   width: min(100%, 26rem);
 }
 .family { background: var(--ivory); }
-.story { background: var(--wine); color: var(--ivory); }
+.story {
+  --story-crimson: #730619;
+  background: var(--story-crimson);
+  color: var(--ivory);
+}
 .story-door-stage {
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: 1fr auto;
   min-height: 100svh;
   justify-items: center;
   align-items: center;
   gap: .8rem;
-  padding: clamp(2.8rem, 11svh, 5.5rem) .75rem clamp(1.5rem, 6svh, 3rem);
-  background:
-    url("assets/frame.webp") top center / 100% 46% no-repeat,
-    url("assets/archway.webp") bottom center / 100% 54% no-repeat,
-    var(--wine);
+  padding: clamp(1.5rem, 6svh, 3rem) .75rem;
+  background: var(--story-crimson);
 }
 .story-doors {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: .25rem;
   width: min(100%, 22rem, 78svh);
   padding-top: 3.5rem;
 }
 .story-door-pair { position: relative; }
+/* Scale the stagger with the artwork to keep the reach consistent. */
+.story-door-pair:first-child { margin-top: 96%; }
+.story-door-pair:last-child { --door-nudge-delay: 65ms; }
 .story-door {
   position: relative;
   display: block;
@@ -220,11 +225,12 @@ a { color: inherit; text-underline-offset: .18em; }
   text-transform: uppercase;
 }
 .story-door-cue[data-complete] { visibility: hidden; }
-.story h3 { font-size: clamp(1.95rem, 6.5vw, 3rem); }
-.story-hands-art { display: grid; width: 100%; }
-.story-hands-art img { grid-area: 1 / 1; width: 100%; height: auto; }
-.story-hands-reach { display: none; }
 .story-about { background: #f4e5c8; color: var(--wine); }
+@media (orientation: landscape) and (max-height: 32rem) {
+  .story-door-stage { padding-block: 1.25rem .75rem; gap: .55rem; }
+  .story-doors { width: min(100%, 22rem, max(10rem, calc((100svh - 9.5rem) * .9))); }
+  .story-dialogue { padding: .3rem; font-size: .9rem; }
+}
 .events-section {
   --event-card: #fffaf0;
   position: relative;
@@ -385,7 +391,6 @@ a { color: inherit; text-underline-offset: .18em; }
   white-space: nowrap;
 }
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-snap-type: y proximity; }
   .kannada, .cover-title { transform: translateY(var(--cover-shift, 0px)); }
   .events-jump:not([hidden]) {
     animation: events-jump-in 220ms ease-out both;
@@ -397,22 +402,47 @@ a { color: inherit; text-underline-offset: .18em; }
   }
   .scroll-cue::after { animation: beckon 1.5s ease-in-out 3 alternate; }
   .section-content.is-entering { animation: section-enter 320ms cubic-bezier(.18, .8, .32, 1) both; }
-  .story-door-scene {
-    min-height: 142svh;
-    scroll-snap-align: start;
+  .story-door-scene { min-height: 240svh; }
+  .story-door-stage {
+    --door-nudge-duration: 620ms;
+    position: sticky;
+    top: 0;
+    overflow: clip;
   }
-  .story-door-stage, .story-hands-stage { position: sticky; top: 0; }
-  .story-door-stage.is-centered .story-door[aria-expanded="false"] .story-door-shutters {
-    animation: story-door-nudge 650ms ease-in-out .38s 2;
+  .story-door-pair:first-child { transform: translateY(var(--shathin-door-shift, 0px)); }
+  .story-door-pair:last-child { transform: translateY(var(--madhuri-door-shift, 0px)); }
+  .story-doors:has(.story-door:focus-visible) .story-door-pair { transform: none; }
+  .story-door-stage.is-settled .story-door[aria-expanded="false"] .story-door-shutters {
+    transform-origin: 50% 88%;
+    animation: story-door-nudge var(--door-nudge-duration) ease-in-out var(--door-nudge-delay, 0s);
   }
-  .story-door-stage.is-centered .story-door-pair:last-child .story-door-shutters { animation-delay: .52s; }
+  .story-door-stage.is-settled .story-door[aria-expanded="false"]::before,
+  .story-door-stage.is-settled .story-door[aria-expanded="false"]::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 22%;
+    width: .9rem;
+    height: .58rem;
+    background:
+      linear-gradient(#f0cc8c 0 0) left top / 100% 1px no-repeat,
+      linear-gradient(#f0cc8c 0 0) right bottom / 75% 1px no-repeat;
+    opacity: 0;
+    pointer-events: none;
+    animation: story-door-motion-lines var(--door-nudge-duration) ease-out var(--door-nudge-delay, 0s);
+  }
+  .story-door::before {
+    left: -.25rem;
+    transform: rotate(24deg);
+  }
+  .story-door::after {
+    right: -.25rem;
+    transform: rotate(-24deg) scaleX(-1);
+  }
   .story-door-shutters::before, .story-door-shutters::after {
     transition: transform 530ms ease-out, opacity 290ms 190ms ease-out;
   }
   .story-dialogue:not([hidden]) { animation: story-dialogue-in 280ms 290ms ease-out both; }
-  .story-hands { min-height: 135svh; }
-  .story-hands-reach { display: block; opacity: calc(1 - var(--hand-clasp, 0)); }
-  .story-hands-clasp { opacity: var(--hand-clasp, 0); }
   @keyframes beckon {
     to { transform: translateY(.3rem) rotate(45deg); opacity: .55; }
   }
@@ -420,8 +450,13 @@ a { color: inherit; text-underline-offset: .18em; }
     from { opacity: 0; transform: scale(.88); }
   }
   @keyframes story-door-nudge {
-    20%, 60% { transform: translateX(-2px); }
-    40%, 80% { transform: translateX(2px); }
+    16%, 56% { transform: perspective(550px) rotateY(-12deg) rotate(-5deg); }
+    36%, 76% { transform: perspective(550px) rotateY(12deg) rotate(5deg); }
+    90% { transform: rotate(-1.5deg); }
+  }
+  @keyframes story-door-motion-lines {
+    16%, 56% { opacity: .85; }
+    36%, 76% { opacity: .4; }
   }
   @keyframes story-dialogue-in {
     from { opacity: 0; transform: translateY(.3rem) scale(.96); }
