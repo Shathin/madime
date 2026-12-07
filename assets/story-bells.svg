@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="91" viewBox="0 0 390 91">
+  <defs>
+    <linearGradient id="brass">
+      <stop stop-color="#8c4d1e"/>
+      <stop offset=".24" stop-color="#daa44f"/>
+      <stop offset=".43" stop-color="#ffdfa0"/>
+      <stop offset=".63" stop-color="#bd7a31"/>
+      <stop offset=".82" stop-color="#eec36e"/>
+      <stop offset="1" stop-color="#753919"/>
+    </linearGradient>
+    <radialGradient id="knob" cx="38%" cy="33%" r="70%">
+      <stop stop-color="#fff0b3"/>
+      <stop offset=".53" stop-color="#e4a64d"/>
+      <stop offset="1" stop-color="#8d4f1e"/>
+    </radialGradient>
+    <g id="bell" stroke="#8d4e20" stroke-width=".65">
+      <circle cy="-2" r="2.4" fill="none" stroke="#eac17b" stroke-width="1.1"/>
+      <path d="M0 28v9" fill="none" stroke="#b67d3b" stroke-width="1.4"/>
+      <circle cy="36" r="2.9" fill="url(#knob)"/>
+      <path d="M-4 1C-10 5-7 15-13 23L-16 27Q0 33 16 27L13 23C7 15 10 5 4 1Q0-1-4 1Z" fill="url(#brass)"/>
+      <path d="M-7 8Q0 10.5 7 8M-8 14Q0 17 8 14M-10 20Q0 24 10 20M-14 25Q0 30 14 25" fill="none" stroke="#754219"/>
+      <path d="M-6 7Q0 9 6 7M-7 13Q0 15.5 7 13M-9 19Q0 22.5 9 19M-12 24Q0 28.5 12 24" fill="none" stroke="#ffe3a7"/>
+      <path d="M-8 16.5h.1m3.8 1h.1m3.8.4h.1m3.8-.4h.1m3.8-1h.1" fill="none" stroke="#6c3d1b" stroke-width="1.2" stroke-linecap="round"/>
+      <ellipse cy="27.5" rx="13.3" ry="2.4" fill="#703719" fill-opacity=".72" stroke="#cf9a52"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="#d8a65c" stroke-width="1.2">
+    <path d="M52 0v28M117 0v37M194 0v22M273 0v41M338 0v30"/>
+    <path d="M52 0v28M117 0v37M194 0v22M273 0v41M338 0v30" stroke="#fff0ad" stroke-width=".8" stroke-dasharray="1.1 2.2"/>
+  </g>
+  <use href="#bell" x="52" y="31"/>
+  <use href="#bell" x="117" y="40"/>
+  <use href="#bell" x="194" y="25"/>
+  <use href="#bell" x="273" y="44"/>
+  <use href="#bell" x="338" y="33"/>
+</svg>

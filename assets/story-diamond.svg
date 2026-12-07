@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34">
+  <defs>
+    <g id="diamond" fill="#ae4656" stroke="#ae4656" opacity=".18">
+      <path d="M0-11C3.4-6.4 6.4-3.4 11 0C6.4 3.4 3.4 6.4 0 11C-3.4 6.4-6.4 3.4-11 0C-6.4-3.4-3.4-6.4 0-11Z" fill="none" stroke-width=".8"/>
+      <circle r="1.15" stroke="none"/>
+    </g>
+  </defs>
+  <use href="#diamond" x="17" y="17"/>
+  <use href="#diamond"/>
+  <use href="#diamond" x="34"/>
+  <use href="#diamond" y="34"/>
+  <use href="#diamond" x="34" y="34"/>
+</svg>

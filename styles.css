@@ -11,7 +11,9 @@
 :root {
   --wine: #641a28;
   --ivory: #faf3e5;
+  --champagne: #f4e5c8;
   --event-green: #12291c;
+  --gold-medallion: url("assets/countdown-medallion.webp");
   --invitation-max-width: 36rem;
   font-family: "Cormorant Garamond", Georgia, serif;
   color: var(--wine);
@@ -127,13 +129,13 @@ a { color: inherit; text-underline-offset: .18em; }
   gap: 1.1rem;
   width: min(100%, 26rem);
 }
-.family { background: var(--ivory); }
 .story {
   --story-crimson: #730619;
   background: var(--story-crimson);
   color: var(--ivory);
 }
 .story-door-stage {
+  --garland-width: clamp(1.75rem, 9.5vw, 3.2rem);
   display: grid;
   grid-template-rows: 1fr auto;
   min-height: 100svh;
@@ -141,7 +143,11 @@ a { color: inherit; text-underline-offset: .18em; }
   align-items: center;
   gap: .8rem;
   padding: clamp(1.5rem, 6svh, 3rem) .75rem;
-  background: var(--story-crimson);
+  background:
+    url("assets/story-bells.svg") top center / min(100%, 29rem, 100svh) auto no-repeat,
+    url("assets/story-garland.svg") top left / var(--garland-width) auto no-repeat,
+    url("assets/story-garland.svg") top right / var(--garland-width) auto no-repeat,
+    var(--story-crimson) url("assets/story-diamond.svg") top center / 34px 34px repeat;
 }
 .story-doors {
   display: grid;
@@ -225,7 +231,38 @@ a { color: inherit; text-underline-offset: .18em; }
   text-transform: uppercase;
 }
 .story-door-cue[data-complete] { visibility: hidden; }
-.story-about { background: #f4e5c8; color: var(--wine); }
+.story-and-family {
+  --story-medallion-size: min(72vw, 22rem);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  row-gap: clamp(1.75rem, 5svh, 3rem);
+  padding-block: clamp(6.5rem, 17svh, 10rem);
+  background: var(--champagne);
+  color: var(--wine);
+}
+.story-and-family::before, .story-and-family::after {
+  content: "";
+  pointer-events: none;
+}
+.story-and-family::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    var(--gold-medallion) left -4.5rem top -5rem / var(--story-medallion-size) auto no-repeat,
+    var(--gold-medallion) right -4.5rem bottom -5rem / var(--story-medallion-size) auto no-repeat;
+  opacity: .3;
+}
+.story-and-family::after {
+  grid-area: 2 / 1;
+  width: var(--story-medallion-size);
+  aspect-ratio: 1;
+  background: var(--gold-medallion) center / contain no-repeat;
+  opacity: .32;
+}
 @media (orientation: landscape) and (max-height: 32rem) {
   .story-door-stage { padding-block: 1.25rem .75rem; gap: .55rem; }
   .story-doors { width: min(100%, 22rem, max(10rem, calc((100svh - 9.5rem) * .9))); }
@@ -246,7 +283,7 @@ a { color: inherit; text-underline-offset: .18em; }
   z-index: -1;
   width: min(76%, 26rem);
   aspect-ratio: 1;
-  background: url("assets/countdown-medallion.webp") center / contain no-repeat;
+  background: var(--gold-medallion) center / contain no-repeat;
   opacity: .64;
   pointer-events: none;
 }
@@ -259,7 +296,7 @@ a { color: inherit; text-underline-offset: .18em; }
   overflow: clip;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 1fr auto;
-  background: #f4e5c8;
+  background: var(--champagne);
   color: #5a2630;
   padding-block: clamp(2.75rem, 8svh, 4rem) 0;
   row-gap: clamp(1.25rem, 4svh, 2.25rem);
@@ -273,7 +310,7 @@ a { color: inherit; text-underline-offset: .18em; }
   width: min(114%, 34rem);
   aspect-ratio: 1;
   transform: translateX(-50%);
-  background: url("assets/countdown-medallion.webp") center / contain no-repeat;
+  background: var(--gold-medallion) center / contain no-repeat;
   opacity: .27;
   mask-image: radial-gradient(ellipse, transparent 24%, black 62%);
   pointer-events: none;
@@ -303,6 +340,10 @@ a { color: inherit; text-underline-offset: .18em; }
   height: auto;
 }
 .family-member { margin-top: .7rem; }
+.family-member h3 {
+  color: #805022;
+  font: 400 clamp(2.15rem, 9vw, 3.25rem)/1.15 "Great Vibes", cursive;
+}
 .family-member p { margin-top: .35rem; }
 .events {
   display: grid;
@@ -409,9 +450,10 @@ a { color: inherit; text-underline-offset: .18em; }
     top: 0;
     overflow: clip;
   }
+  .story-door-pair { opacity: var(--story-door-opacity, 1); }
   .story-door-pair:first-child { transform: translateY(var(--shathin-door-shift, 0px)); }
   .story-door-pair:last-child { transform: translateY(var(--madhuri-door-shift, 0px)); }
-  .story-doors:has(.story-door:focus-visible) .story-door-pair { transform: none; }
+  .story-doors:has(.story-door:focus-visible) .story-door-pair { opacity: 1; transform: none; }
   .story-door-stage.is-settled .story-door[aria-expanded="false"] .story-door-shutters {
     transform-origin: 50% 88%;
     animation: story-door-nudge var(--door-nudge-duration) ease-in-out var(--door-nudge-delay, 0s);

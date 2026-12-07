@@ -45,6 +45,7 @@ function updateScrollEffects() {
   const upperDoorTravel = madhuriDoorPair.offsetTop + madhuriDoorPair.offsetHeight + 4;
   storyDoorStage.style.setProperty("--shathin-door-shift", `${lowerDoorTravel * remainingTravel}px`);
   storyDoorStage.style.setProperty("--madhuri-door-shift", `${-upperDoorTravel * remainingTravel}px`);
+  storyDoorStage.style.setProperty("--story-door-opacity", doorProgress);
   storyDoorStage.classList.toggle("is-settled", doorProgress === 1 && doorBounds.bottom > 0);
 
   const coverTop = coverBounds.top;
