@@ -1,5 +1,6 @@
 const entrance = document.querySelector(".entrance");
 const story = document.querySelector(".story");
+const portraits = document.querySelector(".portraits");
 const family = document.querySelector(".family");
 const wedding = document.querySelector(".wedding");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -17,17 +18,22 @@ function renderMotion() {
   if (reducedMotion.matches) return;
   const viewport = entrance.querySelector(".sticky").offsetHeight;
   const door = progress(entrance.getBoundingClientRect(), viewport);
-  const windows = progress(story.getBoundingClientRect(), viewport);
+  if (story.dataset.handsPose) {
+    const storyProgress = progress(story.getBoundingClientRect(), viewport);
+    const pose = storyProgress < .4 ? "near" : "clasp";
+    if (story.dataset.handsPose !== pose) story.dataset.handsPose = pose;
+  }
   const familyProgress = progress(family.getBoundingClientRect(), viewport);
   const ceremony = progress(wedding.getBoundingClientRect(), viewport);
-
-  entrance.style.setProperty("--title-opacity", 1 - clamp(door / .8));
+  const windows = progress(portraits.getBoundingClientRect(), viewport);
   const approach = clamp(windows / .8);
   const merge = clamp((windows - .6) / .4);
-  story.style.setProperty("--spread", (26 * (1 - approach)) + "%");
-  story.style.setProperty("--lift", (65 * merge) + "px");
-  story.style.setProperty("--tilt", (-4 + 4 * approach + merge) + "deg");
-  story.style.setProperty("--window-opacity", (.8 + .2 * clamp(windows / .3)) * (1 - clamp((windows - .82) / .18)));
+
+  entrance.style.setProperty("--title-opacity", 1 - clamp(door / .8));
+  portraits.style.setProperty("--spread", `${26 * (1 - approach)}%`);
+  portraits.style.setProperty("--lift", `${65 * merge}px`);
+  portraits.style.setProperty("--tilt", `${-4 + 4 * approach + merge}deg`);
+  portraits.style.setProperty("--window-opacity", (.8 + .2 * clamp(windows / .3)) * (1 - clamp((windows - .82) / .18)));
   family.style.setProperty("--family-opacity", 1 - clamp((familyProgress - .65) / .35));
   wedding.style.setProperty("--sway", (-8 + 10 * ceremony) + "px");
   wedding.style.setProperty("--lean", (-3 + 3 * ceremony) + "deg");
@@ -48,7 +54,17 @@ window.addEventListener("resize", scheduleMotion);
 reducedMotion.addEventListener("change", scheduleMotion);
 renderMotion();
 
-for (const portrait of document.querySelectorAll(".window")) {
+Promise.all([
+  story.querySelector(".story-hands-near").decode(),
+  story.querySelector(".story-hands-clasp").decode(),
+]).then(() => {
+  story.dataset.handsPose = "clasp";
+  renderMotion();
+}, () => {
+  // Use the final illustration by itself if the two poses cannot be loaded.
+});
+
+for (const portrait of portraits.querySelectorAll(".window")) {
   portrait.addEventListener("click", () => {
     portrait.setAttribute("aria-pressed", String(portrait.getAttribute("aria-pressed") !== "true"));
   });

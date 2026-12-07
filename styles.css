@@ -33,10 +33,10 @@ main { overflow-x: clip; }
 }
 .entrance { height: 185svh; background-position: center top; }
 .sticky { position: sticky; top: 0; height: 100svh; }
-.entrance-stage, .window-stage { display: grid; place-items: center; }
+.entrance-stage, .story-stage, .window-stage { display: grid; place-items: center; }
 .doorway, .panel, .greeting { display: grid; justify-items: center; align-content: center; }
 .doorway { width: min(calc(100% - 4.5rem), 26.75rem); gap: 1.15rem; }
-.doorway p, .begin, .window-caption, .label {
+.doorway p, .begin, .label {
   font-size: .875rem;
   text-transform: uppercase;
   letter-spacing: .14em;
@@ -54,18 +54,50 @@ main { overflow-x: clip; }
 .begin::after { content: "⌄"; display: block; animation: beckon 1.6s ease-in-out infinite alternate; }
 @keyframes beckon { to { transform: translateY(.3rem); opacity: .55; } }
 
-.story { height: 180svh; }
-.theater, .reception .panel {
+.story-frame, .theater, .reception .panel {
   color: var(--ivory);
   background: url("assets/frame.webp") top center / 100% 55% no-repeat,
               url("assets/archway.webp") bottom center / 100% 58% no-repeat;
 }
+.story-frame {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(.5rem, 2.6svh, 1.4rem);
+  width: min(100%, 39.75rem);
+  height: 100%;
+}
+.story-frame h2 { font-size: clamp(1.75rem, 6vw, 2.65rem); }
+.story-line { font-style: italic; }
+.story-art {
+  display: grid;
+  width: min(100%, 39.75rem, 165svh);
+  mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+}
+.story-art img {
+  display: block;
+  grid-area: 1 / 1;
+  width: 100%;
+  height: auto;
+}
+.story-hands-near { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .story[data-hands-pose] { height: 125svh; }
+  .story[data-hands-pose="near"] .story-hands-near { visibility: visible; }
+  .story[data-hands-pose="near"] .story-hands-clasp { opacity: 0; }
+}
+.portraits { height: 180svh; }
 .theater { position: relative; width: min(100%, 39.75rem); height: 100%; }
-.window-caption, .story-line { position: absolute; z-index: 2; left: 0; width: 100%; pointer-events: none; }
-.window-caption { top: 10%; }
-.window-caption h2 { font-size: 1rem; }
-.window-caption p { font-size: .85rem; text-transform: none; }
-.story-line { bottom: 2%; font-style: italic; }
+.window-caption {
+  position: absolute;
+  top: 10%;
+  width: 100%;
+  z-index: 2;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  pointer-events: none;
+}
 .window {
   position: absolute;
   width: min(48vw, 15.5rem);
@@ -86,9 +118,9 @@ main { overflow-x: clip; }
   bottom: 2%;
   transform: translate(var(--spread, 26%), calc(-1 * var(--lift, 0px))) rotate(calc(-1 * var(--tilt, -4deg)));
 }
-.window img, .ceremony-art img { width: 100%; height: 100%; object-fit: contain; }
-.window .revealed, .tied-art { position: absolute; inset: 0; opacity: 0; transition: opacity .28s ease; }
-.window[aria-pressed="true"] .revealed, .blessed .tied-art { opacity: 1; }
+.window img { width: 100%; height: 100%; object-fit: contain; }
+.window .revealed { position: absolute; inset: 0; opacity: 0; transition: opacity .28s ease; }
+.window[aria-pressed="true"] .revealed { opacity: 1; }
 .passing-couple {
   position: absolute;
   bottom: 18%;
@@ -97,6 +129,9 @@ main { overflow-x: clip; }
   transform: translateX(-50%);
   pointer-events: none;
 }
+.ceremony-art img { width: 100%; height: 100%; object-fit: contain; }
+.tied-art { position: absolute; inset: 0; opacity: 0; transition: opacity .28s ease; }
+.blessed .tied-art { opacity: 1; }
 .family, .wedding, .reception, .closing {
   display: grid;
   justify-items: center;
@@ -141,11 +176,11 @@ main { overflow-x: clip; }
 #countdown { font-variant-numeric: tabular-nums; }
 .note { font-style: italic; }
 @media (prefers-reduced-motion: reduce) {
-  .entrance, .story { height: auto; }
+  .entrance, .portraits { height: auto; }
   .sticky { position: relative; }
   .window, .ceremony-art { transform: none; opacity: 1; }
-  .greeting, .family .couple { opacity: 1; }
   .passing-couple { width: min(44%, 14rem); bottom: 12%; }
+  .greeting, .family .couple { opacity: 1; }
   .begin::after, #blessing-message { animation: none; }
   .window .revealed, .tied-art { transition: none; }
 }

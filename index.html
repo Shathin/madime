@@ -28,21 +28,31 @@
       </header>
 
       <section class="scene story" id="story" aria-labelledby="story-title">
+        <div class="sticky story-stage">
+          <div class="story-frame">
+            <h2 id="story-title">From here to forever</h2>
+            <div class="story-art">
+              <img class="story-hands-near" src="assets/story-hands-touch.webp" width="1100" height="380" alt="" aria-hidden="true">
+              <img class="story-hands-clasp" src="assets/story-hands-clasp.webp" width="1100" height="380"
+                   alt="Illustration of Shathin and Madhuri holding hands">
+            </div>
+            <p class="story-line">Two souls. A lifetime of togetherness.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene portraits" id="portraits" aria-labelledby="portraits-title">
         <div class="sticky window-stage">
           <div class="theater">
-            <div class="window-caption">
-              <h2 id="story-title">From here to forever</h2>
-              <p>Tap the windows to meet us.</p>
-            </div>
-            <button class="window bride" aria-label="Meet Madhuri" aria-pressed="false">
+            <h2 class="window-caption" id="portraits-title">Tap the windows to meet us</h2>
+            <button class="window bride" type="button" aria-label="Meet Madhuri" aria-pressed="false">
               <img src="assets/window.webp" alt="">
               <img class="revealed" src="assets/window-madhuri.webp" alt="">
             </button>
-            <button class="window groom" aria-label="Meet Shathin" aria-pressed="false">
+            <button class="window groom" type="button" aria-label="Meet Shathin" aria-pressed="false">
               <img src="assets/window.webp" alt="">
               <img class="revealed" src="assets/window-shathin.webp" alt="">
             </button>
-            <p class="story-line">Two souls. A lifetime of togetherness.</p>
           </div>
         </div>
         <img class="passing-couple" src="assets/couple.webp" alt="Shathin and Madhuri standing together">
