@@ -86,7 +86,7 @@ a {
   width: 100%;
   margin-top: clamp(0.25rem, 1svh, 0.75rem);
 }
-.cover-divider {
+.temple-divider {
   display: block;
   width: min(92%, 11rem);
   height: auto;
@@ -307,17 +307,13 @@ a {
   overflow: clip;
   grid-template-columns: minmax(0, 1fr);
   align-content: center;
-  row-gap: clamp(1.75rem, 5svh, 3rem);
   padding-block: clamp(6.5rem, 17svh, 10rem);
   background: var(--champagne);
   color: var(--wine);
 }
-.story-and-family::before,
-.story-and-family::after {
+.story-and-family::before {
   content: "";
   pointer-events: none;
-}
-.story-and-family::before {
   position: absolute;
   z-index: -1;
   inset: 0;
@@ -327,13 +323,6 @@ a {
     var(--gold-medallion) right -4.5rem bottom -5rem /
       var(--story-medallion-size) auto no-repeat;
   opacity: 0.3;
-}
-.story-and-family::after {
-  grid-area: 2 / 1;
-  width: var(--story-medallion-size);
-  aspect-ratio: 1;
-  background: var(--gold-medallion) center / contain no-repeat;
-  opacity: 0.32;
 }
 @media (orientation: landscape) and (max-height: 32rem) {
   .story-door-stage {
