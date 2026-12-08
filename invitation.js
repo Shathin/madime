@@ -146,6 +146,18 @@ function updateCountdown() {
 updateCountdown();
 
 if ("IntersectionObserver" in window) {
+  const artworkObserver = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.removeAttribute("data-defer-artwork");
+      observer.unobserve(entry.target);
+    }
+  }, { rootMargin: "100px 0px" });
+
+  for (const section of document.querySelectorAll("[data-defer-artwork]")) {
+    artworkObserver.observe(section);
+  }
+
   const sectionObserver = new IntersectionObserver((entries, observer) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;

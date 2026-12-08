@@ -19,8 +19,12 @@
     <meta property="og:image:height" content="1350" />
     <meta property="og:image:alt" content="Shathin and Madhuri invite you to their wedding on 31 January 2027 in Saligrama and their reception on 1 February 2027 in Mangaluru." />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="stylesheet" href="styles.css?v=door-reveal-434511d" />
-    <script src="invitation.js?v=door-reveal-434511d" defer></script>
+    <link rel="preload" as="image" href="assets/temple-cover.webp" fetchpriority="high" />
+    <script>
+      if ("IntersectionObserver" in window) document.documentElement.classList.add("defer-artwork");
+    </script>
+    <link rel="stylesheet" href="styles.css?v=asset-loading" />
+    <script src="invitation.js?v=asset-loading" defer></script>
   </head>
   <body>
     <main class="invitation">
@@ -56,7 +60,7 @@
       </header>
 
       <div class="story" id="story">
-        <div class="story-door-scene">
+        <div class="story-door-scene" data-defer-artwork>
           <div class="story-door-stage">
             <div class="story-doors">
               <div class="story-door-pair">
@@ -68,7 +72,7 @@
                   aria-label="Open Shathin’s door"
                   data-name="Shathin"
                 >
-                  <img src="assets/window-shathin.webp" width="768" height="1024" alt="" loading="lazy" />
+                  <img src="assets/window-shathin.webp" width="768" height="1024" alt="" loading="lazy" decoding="async" />
                   <span class="story-door-shutters" aria-hidden="true"></span>
                 </button>
                 <p class="story-dialogue" id="shathin-dialogue" hidden>Will you be my forever?</p>
@@ -82,7 +86,7 @@
                   aria-label="Open Madhuri’s door"
                   data-name="Madhuri"
                 >
-                  <img src="assets/window-madhuri.webp" width="768" height="1024" alt="" loading="lazy" />
+                  <img src="assets/window-madhuri.webp" width="768" height="1024" alt="" loading="lazy" decoding="async" />
                   <span class="story-door-shutters" aria-hidden="true"></span>
                 </button>
                 <p class="story-dialogue" id="madhuri-dialogue" hidden>Forever and evermore!</p>
@@ -91,7 +95,7 @@
           </div>
         </div>
 
-        <div class="section story-and-family">
+        <div class="section story-and-family" data-defer-artwork>
           <section class="section-content" id="family" aria-labelledby="family-title">
             <h2 id="family-title">Together with our families</h2>
             <p>
@@ -109,6 +113,7 @@
               width="294"
               height="42"
               alt=""
+              loading="lazy"
             />
             <div class="family-member">
               <h3>Madhuri Somayaji</h3>
@@ -127,6 +132,7 @@
         class="section events-section"
         id="events"
         aria-labelledby="events-title"
+        data-defer-artwork
       >
         <div class="section-content">
           <h2 id="events-title">Events</h2>
@@ -209,6 +215,7 @@
         class="section closing"
         id="closing"
         aria-labelledby="countdown-title"
+        data-defer-artwork
       >
         <div class="section-content">
           <h2 id="countdown-title">See you on</h2>
@@ -226,6 +233,7 @@
           height="950"
           alt="Shathin and Madhuri smiling together in navy and gold"
           loading="lazy"
+          decoding="async"
         />
       </section>
     </main>

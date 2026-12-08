@@ -14,11 +14,18 @@
   --champagne: #f4e5c8;
   --story-crimson: #730619;
   --story-pattern: url("assets/story-diamond.svg") top center / 34px 34px repeat;
+  --story-window: url("assets/window.webp");
   --gold-medallion: url("assets/countdown-medallion.webp");
+  --event-crown: url("assets/events-petal-crown.svg");
   --invitation-max-width: 36rem;
   font-family: "Cormorant Garamond", Georgia, serif;
   color: var(--wine);
   background: var(--ivory);
+}
+.defer-artwork [data-defer-artwork] {
+  --story-window: none;
+  --gold-medallion: none;
+  --event-crown: none;
 }
 * {
   box-sizing: border-box;
@@ -67,7 +74,7 @@ a {
   justify-items: center;
   min-height: max(45rem, min(285vw, 100svh + 8rem));
   padding-inline: 23%;
-  background: var(--ivory) url("assets/temple.webp") center / 100% 100%
+  background: var(--ivory) url("assets/temple-cover.webp") center / 100% 100%
     no-repeat;
 }
 .kannada {
@@ -221,7 +228,7 @@ a {
   content: "";
   position: absolute;
   inset: 0;
-  background: url("assets/window.webp") center / contain no-repeat;
+  background: var(--story-window) center / contain no-repeat;
 }
 .story-door-shutters::before {
   clip-path: inset(0 50% 0 0);
@@ -356,7 +363,7 @@ a {
 .events-section .section-content::before {
   inset: auto -1px calc(100% - 1px);
   height: var(--event-crown-height);
-  background: url("assets/events-petal-crown.svg") center / 100% 100% no-repeat;
+  background: var(--event-crown) center / 100% 100% no-repeat;
 }
 .events-section .section-content::after {
   inset: 0 1.875% 5px;
