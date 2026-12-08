@@ -1,31 +1,41 @@
 const entrance = document.querySelector(".entrance");
-const coverTitle = entrance.querySelector(".cover-title");
-const weds = coverTitle.querySelector(".weds");
+const entranceScene = entrance.parentElement;
 const scrollCue = entrance.querySelector(".scroll-cue");
-const scrollLabel = scrollCue.querySelector("span");
+const story = document.querySelector("#story");
 const storyDoorScene = document.querySelector(".story-door-scene");
 const storyDoorStage = storyDoorScene.querySelector(".story-door-stage");
 const [shathinDoorPair, madhuriDoorPair] = storyDoorStage.querySelectorAll(".story-door-pair");
 const [shathinDoor, madhuriDoor] = storyDoorStage.querySelectorAll(".story-door");
 const motionPreference = window.matchMedia("(prefers-reduced-motion: no-preference)");
-const coverScrollRate = 1.5;
 let scrollFrame;
 let doorRevealStarted = false;
 
-function coverTravel(coverTop) {
-  const cueText = scrollLabel.getBoundingClientRect();
-  const cueTextCenter = cueText.top + cueText.height / 2 - coverTop;
-  const wedsCenter = coverTitle.offsetTop + weds.offsetTop + weds.offsetHeight / 2;
-  const titleBottom = coverTitle.offsetTop + coverTitle.offsetHeight;
-  const cueBottom = scrollCue.getBoundingClientRect().bottom - coverTop;
-  const openingBottom = entrance.clientHeight - entrance.clientWidth / 8;
-  const titleBottomLimit = Math.min(cueBottom + scrollCue.offsetHeight / 2, openingBottom);
-  return Math.max(0, Math.min(cueTextCenter - wedsCenter, titleBottomLimit - titleBottom));
+entranceScene.parentElement.classList.add("has-entrance-zoom");
+
+function updateEntrance(viewportHeight, storyTop) {
+  const sceneBounds = entranceScene.getBoundingClientRect();
+  const coverHeight = entrance.offsetHeight;
+  const pinOffset = Math.max(0, coverHeight - viewportHeight);
+  const travel = Math.max(1, sceneBounds.height - coverHeight);
+  const progress = Math.min(1, Math.max(0, (-sceneBounds.top - pinOffset) / travel));
+
+  const remaining = sceneBounds.bottom - viewportHeight;
+  const overlap = Math.max(1, remaining - storyTop);
+  const fade = remaining > 1 ? Math.min(1, remaining / overlap) : 0;
+  const opacity = fade * fade * (3 - 2 * fade);
+  const copyOpacity = Math.min(1, Math.max(0, (0.6 - progress) / 0.3));
+
+  entrance.style.setProperty("--entrance-pin-top", `${-pinOffset}px`);
+  entrance.style.setProperty("--entrance-scale", 1 + 1.45 * progress * progress);
+  entrance.style.setProperty("--entrance-copy-opacity", copyOpacity);
+  entrance.style.setProperty("--entrance-copy-visibility", copyOpacity === 0 ? "hidden" : "visible");
+  entrance.style.setProperty("--entrance-opacity", opacity);
+  entrance.style.setProperty("--entrance-visibility", opacity === 0 ? "hidden" : "visible");
+  return opacity === 0;
 }
 
 function updateScrollEffects() {
   scrollFrame = undefined;
-  const coverBounds = entrance.getBoundingClientRect();
   const doorBounds = storyDoorScene.getBoundingClientRect();
   if (!motionPreference.matches) {
     if (doorBounds.top <= 1 && doorBounds.bottom > 0) startDoorReveal();
@@ -36,6 +46,7 @@ function updateScrollEffects() {
   const doorScroll = -doorBounds.top;
   // Let the doors settle before starting the reveal.
   const viewportHeight = window.innerHeight;
+  const entranceComplete = updateEntrance(viewportHeight, doorBounds.top);
   const settleDistance = Math.min(stageHeight * .23, Math.max(0, doorBounds.height - stageHeight));
   const doorProgress = Math.min(1, Math.max(0, (viewportHeight + doorScroll) / (viewportHeight + settleDistance)));
   const remainingTravel = (1 - doorProgress) * (1 - .5 * doorProgress);
@@ -44,18 +55,7 @@ function updateScrollEffects() {
   storyDoorStage.style.setProperty("--shathin-door-shift", `${lowerDoorTravel * remainingTravel}px`);
   storyDoorStage.style.setProperty("--madhuri-door-shift", `${-upperDoorTravel * remainingTravel}px`);
   storyDoorStage.style.setProperty("--story-door-opacity", doorProgress);
-  if (doorProgress === 1 && doorBounds.bottom > 0) startDoorReveal();
-
-  const coverTop = coverBounds.top;
-  const scrolled = Math.max(0, -coverTop);
-  const distance = coverTravel(coverTop);
-  const shift = Math.min(distance, scrolled * coverScrollRate);
-  const progress = distance ? shift / distance : 0;
-  const opacity = Math.max(0, 1 - progress / .6);
-
-  entrance.style.setProperty("--cover-shift", `${shift}px`);
-  entrance.style.setProperty("--scroll-cue-opacity", opacity);
-  entrance.style.setProperty("--scroll-cue-visibility", opacity === 0 ? "hidden" : "visible");
+  if (entranceComplete && doorProgress === 1 && doorBounds.bottom > 0) startDoorReveal();
 }
 
 function scheduleScrollUpdate() {
@@ -69,15 +69,14 @@ motionPreference.addEventListener("change", scheduleScrollUpdate);
 scrollCue.addEventListener("click", (event) => {
   if (!motionPreference.matches || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
-  const coverTop = entrance.getBoundingClientRect().top;
-  const distance = coverTravel(coverTop);
-  if (distance === 0) return;
-
   event.preventDefault();
-  window.scrollTo({
-    top: window.scrollY + coverTop + distance / coverScrollRate,
-    behavior: "smooth"
-  });
+  story.scrollIntoView({ block: "start", behavior: "smooth" });
+});
+storyDoorStage.addEventListener("focusin", (event) => {
+  if (!motionPreference.matches || !event.target.matches(":focus-visible")) return;
+  if (entranceScene.getBoundingClientRect().bottom > window.innerHeight + 1) {
+    story.scrollIntoView({ block: "start", behavior: "instant" });
+  }
 });
 
 const shathinDialogue = document.getElementById(shathinDoor.getAttribute("aria-controls"));

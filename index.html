@@ -23,41 +23,43 @@
     <script>
       if ("IntersectionObserver" in window) document.documentElement.classList.add("defer-artwork");
     </script>
-    <link rel="stylesheet" href="styles.css?v=cover-title-spacing" />
-    <script src="invitation.js?v=cover-bell-alignment" defer></script>
+    <link rel="stylesheet" href="styles.css?v=entrance-zoom" />
+    <script src="invitation.js?v=entrance-zoom" defer></script>
   </head>
   <body>
     <main class="invitation">
-      <header class="entrance">
-        <p class="kannada" lang="kn">
-          <span aria-hidden="true">||</span> ಶುಭ ವಿವಾಹ
-          <span aria-hidden="true">||</span>
-        </p>
-        <div class="cover-title">
-          <img
-            class="temple-divider"
-            src="assets/temple-divider.png"
-            width="294"
-            height="42"
-            alt=""
-          />
-          <h1>
-            <span>Shathin</span> <span class="weds">Weds</span>
-            <span>Madhuri</span>
-          </h1>
-          <img
-            class="temple-divider"
-            src="assets/temple-divider.png"
-            width="294"
-            height="42"
-            alt=""
-          />
-          <time class="date" datetime="2027-01-31">31 January 2027</time>
-        </div>
-        <div class="cover-actions">
-          <a class="scroll-cue" href="#story"><span>Scroll</span></a>
-        </div>
-      </header>
+      <div class="entrance-scene">
+        <header class="entrance">
+          <p class="kannada" lang="kn">
+            <span aria-hidden="true">||</span> ಶುಭ ವಿವಾಹ
+            <span aria-hidden="true">||</span>
+          </p>
+          <div class="cover-title">
+            <img
+              class="temple-divider"
+              src="assets/temple-divider.png"
+              width="294"
+              height="42"
+              alt=""
+            />
+            <h1>
+              <span>Shathin</span> <span class="weds">Weds</span>
+              <span>Madhuri</span>
+            </h1>
+            <img
+              class="temple-divider"
+              src="assets/temple-divider.png"
+              width="294"
+              height="42"
+              alt=""
+            />
+            <time class="date" datetime="2027-01-31">31 January 2027</time>
+          </div>
+          <div class="cover-actions">
+            <a class="scroll-cue" href="#story"><span>Scroll</span></a>
+          </div>
+        </header>
+      </div>
 
       <div class="story" id="story">
         <div class="story-door-scene" data-defer-artwork>
