@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 108" preserveAspectRatio="none">
+  <defs>
+    <path id="crown" d="M1 113 V92 Q1 64 27 60 Q37 38 61 37 Q74 19 100 22 Q116 7 137 16 Q151 14 160 3 Q169 14 183 16 Q204 7 220 22 Q246 19 259 37 Q283 38 293 60 Q319 64 319 92 V113"/>
+  </defs>
+  <use href="#crown" fill="#faeed8" stroke="#bc8e50" stroke-width="1.1"/>
+  <use href="#crown" transform="translate(6 8) scale(.9625 .94)" fill="none" stroke="#d4af76"/>
+</svg>

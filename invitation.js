@@ -3,8 +3,6 @@ const coverTitle = entrance.querySelector(".cover-title");
 const weds = coverTitle.querySelector(".weds");
 const scrollCue = entrance.querySelector(".scroll-cue");
 const scrollLabel = scrollCue.querySelector("span");
-const eventsJump = document.querySelector(".events-jump");
-const eventsSection = document.querySelector("#events");
 const storyDoorScene = document.querySelector(".story-door-scene");
 const storyDoorStage = storyDoorScene.querySelector(".story-door-stage");
 const storyDoorCue = storyDoorStage.querySelector(".story-door-cue");
@@ -26,11 +24,6 @@ function coverTravel(coverTop) {
 function updateScrollEffects() {
   scrollFrame = undefined;
   const coverBounds = entrance.getBoundingClientRect();
-  const shortcutStyle = getComputedStyle(eventsJump);
-  const shortcutRoom = parseFloat(shortcutStyle.height) + 2 * parseFloat(shortcutStyle.bottom);
-  const hideEventsJump = coverBounds.bottom > window.innerHeight - shortcutRoom
-    || eventsSection.getBoundingClientRect().top <= 1;
-  if (eventsJump.hidden !== hideEventsJump) eventsJump.hidden = hideEventsJump;
   if (!motionPreference.matches) return;
 
   const doorBounds = storyDoorScene.getBoundingClientRect();
