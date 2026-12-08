@@ -665,6 +665,9 @@ a {
     opacity: var(--entrance-copy-opacity, 1);
     visibility: var(--entrance-copy-visibility, visible);
   }
+  .has-entrance-zoom .cover-title {
+    transform: scale(var(--entrance-scale, 1));
+  }
   .has-entrance-zoom .story {
     /* Bring the real door scene under the arch before the crossfade starts. */
     margin-block-start: calc(-100dvh - var(--entrance-fade-distance));
