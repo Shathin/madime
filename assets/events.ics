@@ -4,9 +4,10 @@ PRODID:-//Madime//Wedding Invitation//EN
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:wedding-20270131@madime.invalid
-DTSTAMP:20261207T123509Z
-SEQUENCE:1
-DTSTART:20270131T042800Z
+DTSTAMP:20261208T014623Z
+SEQUENCE:2
+DTSTART:20270131T023000Z
+DTEND:20270131T083000Z
 SUMMARY:Wedding | Shathin & Madhuri
 LOCATION:Shri Gurunarsimha Sabha Bhavana\, Saligrama
 DESCRIPTION:Meena Lagnam at 9:58 AM IST.\nDirections: https://maps.app.goo.
@@ -29,41 +30,14 @@ DESCRIPTION:Wedding reminder
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:pooje-20270201@madime.invalid
-DTSTAMP:20261207T123509Z
-SEQUENCE:0
-DTSTART;VALUE=DATE:20270201
-DTEND;VALUE=DATE:20270202
-TRANSP:TRANSPARENT
-SUMMARY:Sathyanarayana Pooje | Shathin & Madhuri
-LOCATION:Achutha Pai Convention Centre\, Mangaluru
-DESCRIPTION:Time to be confirmed. All-day placeholder.\nDirections: https:/
- /maps.app.goo.gl/pa3r1rP99tHAPt2E9
-URL:https://maps.app.goo.gl/pa3r1rP99tHAPt2E9
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1W
-DESCRIPTION:Sathyanarayana Pooje reminder
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:Sathyanarayana Pooje reminder
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT2H
-DESCRIPTION:Sathyanarayana Pooje reminder
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:reception-20270201@madime.invalid
-DTSTAMP:20261207T123509Z
-SEQUENCE:1
+DTSTAMP:20261208T014623Z
+SEQUENCE:2
 DTSTART:20270201T043000Z
+DTEND:20270201T083000Z
 SUMMARY:Reception | Shathin & Madhuri
-LOCATION:Achutha Pai Convention Centre\, Mangaluru
-DESCRIPTION:Reception begins at 10:00 AM IST onwards.\nDirections: https://
+LOCATION:Vanitha Achutha Pai Convention Centre\, Mangaluru
+DESCRIPTION:Reception from 10:00 AM to 2:00 PM IST.\nDirections: https://
  maps.app.goo.gl/pa3r1rP99tHAPt2E9
 URL:https://maps.app.goo.gl/pa3r1rP99tHAPt2E9
 BEGIN:VALARM

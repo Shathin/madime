@@ -4,12 +4,13 @@ PRODID:-//Madime//Wedding Invitation//EN
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:reception-20270201@madime.invalid
-DTSTAMP:20261207T123509Z
-SEQUENCE:1
+DTSTAMP:20261208T014623Z
+SEQUENCE:2
 DTSTART:20270201T043000Z
+DTEND:20270201T083000Z
 SUMMARY:Reception | Shathin & Madhuri
-LOCATION:Achutha Pai Convention Centre\, Mangaluru
-DESCRIPTION:Reception begins at 10:00 AM IST onwards.\nDirections: https://
+LOCATION:Vanitha Achutha Pai Convention Centre\, Mangaluru
+DESCRIPTION:Reception from 10:00 AM to 2:00 PM IST.\nDirections: https://
  maps.app.goo.gl/pa3r1rP99tHAPt2E9
 URL:https://maps.app.goo.gl/pa3r1rP99tHAPt2E9
 BEGIN:VALARM

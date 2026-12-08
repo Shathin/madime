@@ -4,7 +4,7 @@ A responsive, static wedding invitation for Shathin and Madhuri, based on the Ho
 
 Open `index.html` directly, or run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and visit <http://127.0.0.1:8000>.
 
-Edit event details and Google Calendar links in `index.html`. Update the individual and combined calendar downloads in `assets/` when event dates, times, or venues change. The Pooje is an all-day placeholder until its time is confirmed. The countdown reads the timestamp on the closing section’s time element.
+Edit event details and Google Calendar links in `index.html`. Update the individual and combined calendar downloads in `assets/` when event dates, times, or venues change. The countdown reads the timestamp on the closing section’s time element.
 
 ## Invitation TODO
 
@@ -36,7 +36,6 @@ Edit event details and Google Calendar links in `index.html`. Update the individ
 - [ ] Update the opening sequence to include “Helloooo!” and the “on” lead-in to the date. Check their placement against the pinned doorway as it scrolls.
 - [ ] Add the “from two souls…” beat to the carved-window scene. Compare the updated frame layers and their timing on a phone, alongside the existing window-spacing and tap-cue tasks.
 - [ ] Revise the family-to-wedding transition. Introduce the family with “Come, make our day beautiful”, carry “and join us at our big day of” into the ceremony, and show Shathin and Madhuri’s names there. Check the additional wedding illustration and revised reception frame layers against the phone preview.
-- [x] Publish the wedding, Sathyanarayana Pooje, and reception details with maps, Google Calendar links, and a combined calendar download.
-- [ ] Confirm the Sathyanarayana Pooje start time and update its calendar entries.
+- [x] Publish the wedding and reception details with maps, Google Calendar links, and a combined calendar download.
 
 Compare each change with the [published invitation](https://regular-guest-008419.framer.app/) at phone width before moving on to the next scene.

@@ -9,7 +9,7 @@ const storyDoorScene = document.querySelector(".story-door-scene");
 const storyDoorStage = storyDoorScene.querySelector(".story-door-stage");
 const storyDoorCue = storyDoorStage.querySelector(".story-door-cue");
 const [shathinDoorPair, madhuriDoorPair] = storyDoorStage.querySelectorAll(".story-door-pair");
-const storyDoors = Array.from(storyDoorStage.querySelectorAll(".story-door"));
+const [shathinDoor, madhuriDoor] = storyDoorStage.querySelectorAll(".story-door");
 const motionPreference = window.matchMedia("(prefers-reduced-motion: no-preference)");
 const coverScrollRate = 1.5;
 // Pixels below the original Scroll label. Use a negative value to stop higher.
@@ -84,14 +84,19 @@ scrollCue.addEventListener("click", (event) => {
 document.fonts.ready.then(scheduleScrollUpdate);
 scheduleScrollUpdate();
 
-for (const door of storyDoors) {
-  const dialogue = document.getElementById(door.getAttribute("aria-controls"));
+const shathinDialogue = document.getElementById(shathinDoor.getAttribute("aria-controls"));
+const madhuriDialogue = document.getElementById(madhuriDoor.getAttribute("aria-controls"));
+
+for (const door of [shathinDoor, madhuriDoor]) {
   door.addEventListener("click", () => {
     const open = door.getAttribute("aria-expanded") !== "true";
     door.setAttribute("aria-expanded", String(open));
     door.setAttribute("aria-label", `${open ? "Close" : "Open"} ${door.dataset.name}’s door`);
-    dialogue.hidden = !open;
-    storyDoorCue.toggleAttribute("data-complete", storyDoors.every(item => item.getAttribute("aria-expanded") === "true"));
+    const shathinOpen = shathinDoor.getAttribute("aria-expanded") === "true";
+    const bothOpen = shathinOpen && madhuriDoor.getAttribute("aria-expanded") === "true";
+    shathinDialogue.hidden = !shathinOpen;
+    madhuriDialogue.hidden = !bothOpen;
+    storyDoorCue.toggleAttribute("data-complete", bothOpen);
   });
 }
 
