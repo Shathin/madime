@@ -497,8 +497,7 @@ a {
   gap: 0 0.5rem;
   margin-top: 0.25rem;
 }
-.event-actions a,
-.calendar-batch {
+.event-actions a {
   position: relative;
   isolation: isolate;
   display: inline-flex;
@@ -512,8 +511,7 @@ a {
   padding-inline: 0.65rem;
   font-size: 0.9rem;
 }
-.event-actions a::before,
-.calendar-batch::before {
+.event-actions a::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -524,11 +522,6 @@ a {
 }
 .events-section .calendar-button::before {
   background: var(--event-gold-light);
-}
-.calendar-batch {
-  padding-inline: 0.85rem;
-  font-size: 0.9rem;
-  color: var(--wine);
 }
 #countdown {
   padding-block: 0.5rem;
