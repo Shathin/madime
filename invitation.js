@@ -5,7 +5,6 @@ const scrollCue = entrance.querySelector(".scroll-cue");
 const scrollLabel = scrollCue.querySelector("span");
 const storyDoorScene = document.querySelector(".story-door-scene");
 const storyDoorStage = storyDoorScene.querySelector(".story-door-stage");
-const storyDoorCue = storyDoorStage.querySelector(".story-door-cue");
 const [shathinDoorPair, madhuriDoorPair] = storyDoorStage.querySelectorAll(".story-door-pair");
 const [shathinDoor, madhuriDoor] = storyDoorStage.querySelectorAll(".story-door");
 const motionPreference = window.matchMedia("(prefers-reduced-motion: no-preference)");
@@ -13,6 +12,7 @@ const coverScrollRate = 1.5;
 // Pixels below the original Scroll label. Use a negative value to stop higher.
 const coverStopOffset = 0;
 let scrollFrame;
+let doorRevealStarted = false;
 
 function coverTravel(coverTop) {
   const cueText = scrollLabel.getBoundingClientRect();
@@ -24,12 +24,15 @@ function coverTravel(coverTop) {
 function updateScrollEffects() {
   scrollFrame = undefined;
   const coverBounds = entrance.getBoundingClientRect();
-  if (!motionPreference.matches) return;
-
   const doorBounds = storyDoorScene.getBoundingClientRect();
+  if (!motionPreference.matches) {
+    if (doorBounds.top <= 1 && doorBounds.bottom > 0) startDoorReveal();
+    return;
+  }
+
   const stageHeight = storyDoorStage.offsetHeight;
   const doorScroll = -doorBounds.top;
-  // Keep the entrance distance independent of the extra scroll space for the shake.
+  // Let the doors settle before starting the reveal.
   const viewportHeight = window.innerHeight;
   const settleDistance = Math.min(stageHeight * .23, Math.max(0, doorBounds.height - stageHeight));
   const doorProgress = Math.min(1, Math.max(0, (viewportHeight + doorScroll) / (viewportHeight + settleDistance)));
@@ -39,7 +42,7 @@ function updateScrollEffects() {
   storyDoorStage.style.setProperty("--shathin-door-shift", `${lowerDoorTravel * remainingTravel}px`);
   storyDoorStage.style.setProperty("--madhuri-door-shift", `${-upperDoorTravel * remainingTravel}px`);
   storyDoorStage.style.setProperty("--story-door-opacity", doorProgress);
-  storyDoorStage.classList.toggle("is-settled", doorProgress === 1 && doorBounds.bottom > 0);
+  if (doorProgress === 1 && doorBounds.bottom > 0) startDoorReveal();
 
   const coverTop = coverBounds.top;
   const scrolled = Math.max(0, -coverTop);
@@ -74,24 +77,55 @@ scrollCue.addEventListener("click", (event) => {
     behavior: "smooth"
   });
 });
-document.fonts.ready.then(scheduleScrollUpdate);
-scheduleScrollUpdate();
 
 const shathinDialogue = document.getElementById(shathinDoor.getAttribute("aria-controls"));
 const madhuriDialogue = document.getElementById(madhuriDoor.getAttribute("aria-controls"));
 
+function setDoorOpen(door, open) {
+  door.setAttribute("aria-expanded", String(open));
+  door.setAttribute("aria-label", `${open ? "Close" : "Open"} ${door.dataset.name}’s door`);
+  const shathinOpen = shathinDoor.getAttribute("aria-expanded") === "true";
+  const bothOpen = shathinOpen && madhuriDoor.getAttribute("aria-expanded") === "true";
+  shathinDialogue.hidden = !shathinOpen;
+  madhuriDialogue.hidden = !bothOpen;
+}
+
+async function startDoorReveal() {
+  if (doorRevealStarted) return;
+  doorRevealStarted = true;
+
+  for (const door of [shathinDoor, madhuriDoor]) {
+    if (door.getAttribute("aria-expanded") === "true") continue;
+
+    if (motionPreference.matches) {
+      door.classList.add("is-shaking");
+      const shutters = door.querySelector(".story-door-shutters");
+      const shake = shutters.getAnimations().find(
+        (animation) => animation.animationName === "story-door-nudge"
+      );
+      await shake?.finished.catch(() => {});
+      // A tap during the shake takes over this door.
+      if (!door.classList.contains("is-shaking")) continue;
+      door.classList.remove("is-shaking");
+    }
+
+    setDoorOpen(door, true);
+    if (door === shathinDoor && motionPreference.matches) {
+      // Give the groom's shutters time to open before the bride's door shakes.
+      await new Promise((resolve) => window.setTimeout(resolve, 550));
+    }
+  }
+}
+
 for (const door of [shathinDoor, madhuriDoor]) {
   door.addEventListener("click", () => {
-    const open = door.getAttribute("aria-expanded") !== "true";
-    door.setAttribute("aria-expanded", String(open));
-    door.setAttribute("aria-label", `${open ? "Close" : "Open"} ${door.dataset.name}’s door`);
-    const shathinOpen = shathinDoor.getAttribute("aria-expanded") === "true";
-    const bothOpen = shathinOpen && madhuriDoor.getAttribute("aria-expanded") === "true";
-    shathinDialogue.hidden = !shathinOpen;
-    madhuriDialogue.hidden = !bothOpen;
-    storyDoorCue.toggleAttribute("data-complete", bothOpen);
+    door.classList.remove("is-shaking");
+    setDoorOpen(door, door.getAttribute("aria-expanded") !== "true");
   });
 }
+
+document.fonts.ready.then(scheduleScrollUpdate);
+scheduleScrollUpdate();
 
 const countdown = document.querySelector("#countdown");
 const weddingDay = Date.parse(document.querySelector("#wedding-date").dateTime);
