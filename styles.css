@@ -66,31 +66,53 @@ a {
   margin-inline: auto;
 }
 .entrance {
+  --gateway-width: min(100vw, var(--invitation-max-width), 68svh);
+  --gateway-pixel: calc(var(--gateway-width) / 724);
+  --cover-height: max(45rem, min(285vw, 100svh + 8rem));
+  --cover-gap: clamp(0.5rem, 1.5svh, 0.875rem);
   position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 12fr 11fr 19.5fr 19.5fr 18fr 20fr;
+  /* Center the first divider at the bells' lower edge. */
+  grid-template-rows:
+    minmax(min-content, calc(226 * var(--gateway-pixel) - var(--cover-gap) - 0.75rem))
+    auto 1fr auto;
+  row-gap: var(--cover-gap);
   align-items: center;
   justify-items: center;
-  min-height: max(45rem, min(285vw, 100svh + 8rem));
-  padding-inline: 23%;
-  background: var(--ivory) url("assets/temple-cover.webp") center / 100% 100%
-    no-repeat;
+  min-height: var(--cover-height);
+  padding-inline: 20%;
+  padding-block: calc(310 * var(--gateway-pixel))
+    max(calc(88 * var(--gateway-pixel)), calc(var(--cover-height) - 90svh));
+  background: var(--story-crimson) var(--story-pattern);
+}
+.entrance::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline: max(0px, calc((100% - var(--gateway-width)) / 2));
+  pointer-events: none;
+  background: var(--champagne);
+  /* Scale the crown and base at the image's ratio and let the pillars span the gap. */
+  border: 1px solid transparent;
+  border-image: url("assets/temple-gateway-crimson.webp?v=story-tile") 550 150 240 /
+    calc(550 * var(--gateway-pixel)) calc(150 * var(--gateway-pixel))
+    calc(240 * var(--gateway-pixel));
 }
 .kannada {
-  grid-row: 2;
+  grid-row: 1;
   font-family: "Noto Serif Kannada", "Kannada Sangam MN", "Tunga", serif;
   font-size: clamp(0.95rem, 3.25vw, 1.2rem);
 }
 .cover-title {
   position: relative;
-  grid-row: 3 / 5;
-  align-self: start;
+  grid-row: 2;
   display: grid;
   justify-items: center;
   gap: 0.4rem;
   width: 100%;
-  margin-top: clamp(0.25rem, 1svh, 0.75rem);
 }
 .temple-divider {
   display: block;
@@ -98,8 +120,10 @@ a {
   height: auto;
 }
 .cover-title h1 {
+  margin-block-start: 0.28em;
   font:
-    400 clamp(2.4rem, 10.1vw, 3.7rem)/1 "Great Vibes",
+    400 clamp(2.2rem, min(calc(114 * var(--gateway-pixel)), 9svh), 5.1rem)/0.95
+    "Great Vibes",
     cursive;
 }
 .cover-title h1 span {
@@ -115,7 +139,7 @@ a {
 .weds {
   margin-block: 0.3rem 0.65rem;
   font:
-    italic 400 clamp(1.15rem, 4vw, 1.5rem)/1 "Cormorant Garamond",
+    italic 400 min(0.38em, clamp(1.15rem, 4vw, 1.5rem))/1 "Cormorant Garamond",
     Georgia,
     serif;
   transform: translateX(-0.09em);
@@ -131,7 +155,12 @@ a {
 }
 .cover-actions {
   position: relative;
-  grid-row: 5;
+  grid-row: 4;
+}
+@media (max-height: 42rem) {
+  .cover-title {
+    gap: 0.25rem;
+  }
 }
 .scroll-cue {
   display: block;

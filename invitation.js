@@ -9,8 +9,6 @@ const [shathinDoorPair, madhuriDoorPair] = storyDoorStage.querySelectorAll(".sto
 const [shathinDoor, madhuriDoor] = storyDoorStage.querySelectorAll(".story-door");
 const motionPreference = window.matchMedia("(prefers-reduced-motion: no-preference)");
 const coverScrollRate = 1.5;
-// Pixels below the original Scroll label. Use a negative value to stop higher.
-const coverStopOffset = 0;
 let scrollFrame;
 let doorRevealStarted = false;
 
@@ -18,7 +16,11 @@ function coverTravel(coverTop) {
   const cueText = scrollLabel.getBoundingClientRect();
   const cueTextCenter = cueText.top + cueText.height / 2 - coverTop;
   const wedsCenter = coverTitle.offsetTop + weds.offsetTop + weds.offsetHeight / 2;
-  return Math.max(0, cueTextCenter + coverStopOffset - wedsCenter);
+  const titleBottom = coverTitle.offsetTop + coverTitle.offsetHeight;
+  const cueBottom = scrollCue.getBoundingClientRect().bottom - coverTop;
+  const openingBottom = entrance.clientHeight - entrance.clientWidth / 8;
+  const titleBottomLimit = Math.min(cueBottom + scrollCue.offsetHeight / 2, openingBottom);
+  return Math.max(0, Math.min(cueTextCenter - wedsCenter, titleBottomLimit - titleBottom));
 }
 
 function updateScrollEffects() {
