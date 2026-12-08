@@ -12,16 +12,18 @@ let doorRevealStarted = false;
 
 entranceScene.parentElement.classList.add("has-entrance-zoom");
 
-function updateEntrance(viewportHeight, storyTop) {
+function updateEntrance(storyTop) {
   const sceneBounds = entranceScene.getBoundingClientRect();
   const coverHeight = entrance.offsetHeight;
+  // The CSS overlap and anchor offset use the same viewport, even while Chrome's toolbar moves.
+  const fadeDistance = -parseFloat(getComputedStyle(story).scrollMarginBlockStart);
+  const remaining = storyTop + fadeDistance;
+  const viewportHeight = sceneBounds.bottom - remaining;
   const pinOffset = Math.max(0, coverHeight - viewportHeight);
   const travel = Math.max(1, sceneBounds.height - coverHeight);
   const progress = Math.min(1, Math.max(0, (-sceneBounds.top - pinOffset) / travel));
 
-  const remaining = sceneBounds.bottom - viewportHeight;
-  const overlap = Math.max(1, remaining - storyTop);
-  const fade = remaining > 1 ? Math.min(1, remaining / overlap) : 0;
+  const fade = remaining > 1 ? Math.min(1, remaining / fadeDistance) : 0;
   const opacity = fade * fade * (3 - 2 * fade);
   const copyOpacity = Math.min(1, Math.max(0, (0.6 - progress) / 0.3));
 
@@ -46,7 +48,7 @@ function updateScrollEffects() {
   const doorScroll = -doorBounds.top;
   // Let the doors settle before starting the reveal.
   const viewportHeight = window.innerHeight;
-  const entranceComplete = updateEntrance(viewportHeight, doorBounds.top);
+  const entranceComplete = updateEntrance(doorBounds.top);
   const settleDistance = Math.min(stageHeight * .23, Math.max(0, doorBounds.height - stageHeight));
   const doorProgress = Math.min(1, Math.max(0, (viewportHeight + doorScroll) / (viewportHeight + settleDistance)));
   const remainingTravel = (1 - doorProgress) * (1 - .5 * doorProgress);
@@ -64,6 +66,7 @@ function scheduleScrollUpdate() {
 
 window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
 window.addEventListener("resize", scheduleScrollUpdate);
+window.visualViewport?.addEventListener("resize", scheduleScrollUpdate);
 window.addEventListener("pageshow", scheduleScrollUpdate);
 motionPreference.addEventListener("change", scheduleScrollUpdate);
 scrollCue.addEventListener("click", (event) => {

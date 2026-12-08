@@ -10,11 +10,9 @@ Edit event details and Google Calendar links in `index.html`. Update the individ
 
 - [ ] Fix the “Celebrate with us” scroll animation. Keep the title visible when its box reaches the centre of the screen and correct where it stops scrolling.
 - [ ] Regenerate the background artwork as scalable SVG where practical. Blend adjoining sections so the background has no visible cuts, including the transition shown in screenshot 1.
-  - [ ] Use a simple white background throughout the invitation with a single [backdrop](assets/backdrop.webp) running the full length of the page. Check that the decorative borders align continuously from top to bottom. Once that is in place, revisit where individual sections might benefit from their own background artwork.
-  - [ ] Recreate the shared artwork in [backdrop.webp](assets/backdrop.webp) and [temple.webp](assets/temple.webp) as reusable SVG assets for the top arch, side pillars, flowers, foliage, bells, garlands, and horizontal divider. Assemble the full-length backdrop from those assets so each element can also be placed independently.
-  - [ ] Use the same SVG components for the story and reception frames wherever the motifs match. [frame.webp](assets/frame.webp) has its own bell and garland layout over a red patterned field. Keep any elements specific to that layout separate where they are needed.
-  - [ ] Decide whether to rebuild the lower story and reception frame in [archway.webp](assets/archway.webp) from the reusable SVG pieces. After the continuous backdrop is in place, compare both frame layers with the published design at phone width and decide which sections still need their own background artwork.
-  - [ ] Check whether the existing [closing arch](assets/arch.svg), [ornamental divider](assets/divider.svg), and [lamp](assets/lamp.svg) fit the updated artwork. Review the unused [surround](assets/surround.svg), [stage](assets/stage.svg), [mantap](assets/mantap.svg), [door](assets/door.webp), and [story background](assets/story.webp) for possible reuse.
+  - [ ] Test a continuous white backdrop and check that the decorative borders align from top to bottom.
+  - [ ] Use the [current entrance artwork](assets/temple.webp) to guide reusable SVG components for the arch, pillars, flowers, foliage, bells, garlands, and divider.
+  - [ ] Reuse those components in the story and reception frames where the motifs match. Compare the result with the published design at phone width.
 - [ ] Regenerate the human caricatures using reference photos of Shathin and Madhuri to improve the likenesses.
   - [ ] Select reference photos and agree on the illustration style and poses. Review the additional wedding illustration from the published phone design and both garlanding poses as part of the set.
 - [ ] Refine text alignment and sizing throughout the invitation for phone screens.

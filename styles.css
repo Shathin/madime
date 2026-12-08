@@ -44,10 +44,6 @@ h2 {
   font-size: clamp(1.95rem, 6.5vw, 3rem);
   line-height: 1.05;
 }
-h3 {
-  font-size: clamp(1.45rem, 4.5vw, 1.85rem);
-  line-height: 1.1;
-}
 p {
   font-size: clamp(1.18rem, 3.6vw, 1.4rem);
   line-height: 1.4;
@@ -656,6 +652,8 @@ a {
     opacity: var(--entrance-opacity, 1);
     visibility: var(--entrance-visibility, visible);
     pointer-events: auto;
+    /* Cover any newly exposed space while the dynamic viewport catches up. */
+    box-shadow: 0 calc(100lvh - 100dvh) 0 var(--champagne);
   }
   .has-entrance-zoom .entrance::before {
     transform: scale(var(--entrance-scale, 1));
